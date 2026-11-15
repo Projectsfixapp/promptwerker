@@ -32,7 +32,7 @@ type Baustein = {
   x: number;
   y: number;
   z: number;
-  /** true = Magenta-Akzent statt Cyan */
+  /** true = Magenta-Akzent statt Lime */
   akzent?: boolean;
 };
 
@@ -52,7 +52,7 @@ const BAUSTEINE: Baustein[] = [
 ];
 
 const PARTIKEL = 620;
-const FARBE_CYAN = 0x38d9ff;
+const FARBE_AKZENT = 0xb8ff35;
 const FARBE_MAGENTA = 0xc026a0;
 
 /** Weiche Interpolation mit Rampe an beiden Enden. */
@@ -152,7 +152,7 @@ export default function ScrollWebsiteScene() {
 
       const geometrie = new THREE.PlaneGeometry(baustein.b, baustein.h);
       const flaeche = new THREE.MeshBasicMaterial({
-        color: baustein.akzent ? FARBE_MAGENTA : 0x0f2942,
+        color: baustein.akzent ? FARBE_MAGENTA : 0x1d2a0c,
         transparent: true,
         opacity: 0.55,
         side: THREE.DoubleSide,
@@ -162,7 +162,7 @@ export default function ScrollWebsiteScene() {
 
       const kantenGeometrie = new THREE.EdgesGeometry(geometrie);
       const kante = new THREE.LineBasicMaterial({
-        color: baustein.akzent ? FARBE_MAGENTA : FARBE_CYAN,
+        color: baustein.akzent ? FARBE_MAGENTA : FARBE_AKZENT,
         transparent: true,
         opacity: 0.9,
       });
@@ -203,7 +203,7 @@ export default function ScrollWebsiteScene() {
     const schein = new THREE.Sprite(
       new THREE.SpriteMaterial({
         map: scheinTextur,
-        color: 0x2ea8ff,
+        color: 0x8fd630,
         transparent: true,
         opacity: 0,
         blending: THREE.AdditiveBlending,
@@ -228,7 +228,7 @@ export default function ScrollWebsiteScene() {
     const punktTextur = makeGlowTexture(0.0, 0.45);
     const punktMaterial = new THREE.PointsMaterial({
       map: punktTextur,
-      color: 0x8fd4ff,
+      color: 0xc0f070,
       size: 0.5,
       sizeAttenuation: true,
       transparent: true,

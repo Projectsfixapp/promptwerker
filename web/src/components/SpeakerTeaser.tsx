@@ -7,7 +7,7 @@ import { buehnenBild } from "@/lib/speaker";
 import { federEintritt, hoverAnheben, seitenEintrittVersatz, viewportEinmal } from "@/lib/motion";
 
 /* Startseiten-Teaser zur Speaker-Seite. Bewusst in der Optik der Startseite
-   (Glas, Cyan-CTA) und mit demselben Eintritt wie die Themenkarten
+   (Glas, Lime-CTA) und mit demselben Eintritt wie die Themenkarten
    (TopicCard), damit er sich in den Rhythmus einfügt statt als fremdes
    Banner aufzufallen. */
 export default function SpeakerTeaser() {
@@ -19,7 +19,7 @@ export default function SpeakerTeaser() {
       whileHover={hoverAnheben}
       viewport={viewportEinmal}
       transition={federEintritt}
-      className="glass-panel grid overflow-hidden rounded-2xl transition-[box-shadow,border-color] duration-300 hover:border-accent/60 hover:shadow-[0_0_55px_14px_rgba(56,217,255,0.32)] sm:grid-cols-5"
+      className="glass-panel grid overflow-hidden rounded-2xl transition-[box-shadow,border-color] duration-300 hover:border-accent/60 hover:shadow-[0_0_55px_14px_rgba(184,255,53,0.28)] sm:grid-cols-5"
     >
       <div className="relative aspect-[4/3] sm:col-span-2 sm:aspect-auto">
         <Image

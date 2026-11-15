@@ -5,7 +5,7 @@ import { rechtsstand } from "@/lib/legal";
    Barrierefreiheit, KI-Transparenz). Zweck: ein Ort für Typografie, Abstände
    und Farben, damit die sechs Seiten nicht auseinanderdriften.
 
-   Farblich bewusst der promptwerker-Look (dunkler Grund, Cyan-Akzent,
+   Farblich bewusst der promptwerker-Look (dunkler Grund, Lime-Akzent,
    Glas-Panel) statt der beigen Frau-Schmidt-Optik, aus der die Texte
    stammen. */
 

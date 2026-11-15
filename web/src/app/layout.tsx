@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { IBM_Plex_Sans, Archivo } from "next/font/google";
+import { IBM_Plex_Sans, Archivo, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Logo from "@/components/Logo";
 import Nav from "@/components/Nav";
@@ -27,6 +27,15 @@ const archivo = Archivo({
   subsets: ["latin"],
   weight: ["600", "700"],
   variable: "--font-archivo",
+  display: "swap",
+});
+
+// Kursive Akzentwörter in Überschriften (Lichtband-Sektion). OFL, per next/font selbst gehostet.
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-serif-akzent",
   display: "swap",
 });
 
@@ -139,7 +148,7 @@ export default function RootLayout({
   return (
     <html
       lang="de"
-      className={`${disketMono.variable} ${ibmPlexSans.variable} ${archivo.variable} h-full antialiased`}
+      className={`${disketMono.variable} ${ibmPlexSans.variable} ${archivo.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-bg text-ink font-body overflow-x-hidden">
         <script type="application/ld+json">{JSON.stringify(strukturierteDaten)}</script>

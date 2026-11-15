@@ -143,7 +143,7 @@ export default function MagicRingScene() {
        dadurch, als zögen sie bei hoher Geschwindigkeit eine Lichtspur. */
     const streifenGeometrie = new THREE.TorusGeometry(RING_RADIUS, 0.025, 8, 120);
     const streifenMaterial = new THREE.MeshBasicMaterial({
-      color: 0x66d9ff,
+      color: 0xb8ff35,
       transparent: true,
       opacity: 0,
       blending: THREE.AdditiveBlending,
@@ -161,7 +161,7 @@ export default function MagicRingScene() {
     const strahlerSchein = new THREE.Sprite(
       new THREE.SpriteMaterial({
         map: scheinTextur,
-        color: 0xbfe4ff,
+        color: 0xe6ffc2,
         transparent: true,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
@@ -177,7 +177,7 @@ export default function MagicRingScene() {
     // Lichtkegel aus dem Hintergrund nach vorn — offener Konus, additiv
     const kegelGeometrie = new THREE.ConeGeometry(4.6, 13, 48, 1, true);
     const kegelMaterial = new THREE.MeshBasicMaterial({
-      color: 0x9fd8ff,
+      color: 0xc8f57a,
       transparent: true,
       opacity: 0,
       blending: THREE.AdditiveBlending,
@@ -262,7 +262,7 @@ export default function MagicRingScene() {
     const reflex = new THREE.Sprite(
       new THREE.SpriteMaterial({
         map: reflexTextur,
-        color: 0x7fc8ff,
+        color: 0xa6e64a,
         transparent: true,
         opacity: 0,
         blending: THREE.AdditiveBlending,
@@ -309,7 +309,7 @@ export default function MagicRingScene() {
     punktGeometrie.setAttribute("position", new THREE.BufferAttribute(punktPositionen, 3));
     const punktMaterial = new THREE.PointsMaterial({
       map: scheinTextur,
-      color: 0x8fd4ff,
+      color: 0xc0f070,
       size: 0.32,
       sizeAttenuation: true,
       transparent: true,

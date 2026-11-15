@@ -8,13 +8,13 @@
   /* War #6c7894 — auf dem Seitengrund #060b18 nur 4,45:1 und damit knapp
      unter WCAG AA (4,5:1) für Fließtext. #7a86a4 erreicht 5,4:1. */
   --color-muted: #7a86a4;
-  --color-accent: #38d9ff;
+  --color-accent: #b8ff35;
   --color-accent-ink: #0a1226;
 
   --color-magenta: #c026a0;
   --color-magenta-soft: #f4d9ee;
-  --color-accent-soft: #d9f5ff;
-  --color-accent-deep: #0b7285;
+  --color-accent-soft: #ecffcc;
+  --color-accent-deep: #3f6212;
   --color-paper: #ffffff;
   --color-paper-ink: #15121b;
   --color-paper-body: #55506a;
@@ -22,12 +22,13 @@
   --font-heading: var(--font-disket), "Courier New", monospace;
   --font-body: var(--font-plex), -apple-system, sans-serif;
   --font-card-body: var(--font-archivo), -apple-system, sans-serif;
+  --font-akzent: var(--font-serif-akzent), Georgia, serif;
 }
 
 :root {
   --color-border: rgba(255, 255, 255, 0.08);
-  --color-trace-dim: 70, 140, 255;
-  --color-pulse: 56, 217, 255;
+  --color-trace-dim: 110, 160, 40;
+  --color-pulse: 184, 255, 53;
 
   --color-glass-bg: rgba(180, 200, 235, 0.16);
   --color-glass-border: rgba(255, 255, 255, 0.45);
@@ -122,14 +123,14 @@ h3 {
   border: 1.5px solid rgba(255, 255, 255, 0.45);
   box-shadow:
     0 0 22px rgba(255, 255, 255, 0.22),
-    0 0 44px rgba(56, 217, 255, 0.16),
+    0 0 44px rgba(184, 255, 53, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
 .glass-button-liquid:hover {
   box-shadow:
     0 0 30px rgba(255, 255, 255, 0.35),
-    0 0 60px rgba(56, 217, 255, 0.3),
+    0 0 60px rgba(184, 255, 53, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.75);
   border-color: rgba(255, 255, 255, 0.7);
 }
@@ -176,13 +177,13 @@ h3 {
   0%,
   100% {
     box-shadow:
-      0 0 18px rgba(56, 217, 255, 0.55),
+      0 0 18px rgba(184, 255, 53, 0.55),
       0 0 44px rgba(var(--color-trace-dim), 0.35),
       inset 0 1px 0 rgba(255, 255, 255, 0.35);
   }
   50% {
     box-shadow:
-      0 0 30px rgba(56, 217, 255, 0.9),
+      0 0 30px rgba(184, 255, 53, 0.9),
       0 0 78px rgba(var(--color-trace-dim), 0.6),
       inset 0 1px 0 rgba(255, 255, 255, 0.5);
   }
@@ -210,7 +211,7 @@ h3 {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  border: 2px solid rgba(56, 217, 255, 0.8);
+  border: 2px solid rgba(184, 255, 53, 0.8);
   animation: energie-ring 2.2s ease-out infinite;
   pointer-events: none;
 }
@@ -236,7 +237,7 @@ h3 {
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(56, 217, 255, 0.95) 38deg,
+    rgba(184, 255, 53, 0.95) 38deg,
     transparent 82deg,
     transparent 178deg,
     rgba(var(--color-trace-dim), 0.85) 218deg,

@@ -20,7 +20,7 @@ export default function TopicCard({
       whileHover={hoverAnheben}
       viewport={viewportEinmal}
       transition={federEintritt}
-      className={`glass-panel w-full max-w-md rounded-2xl p-7 transition-[box-shadow,border-color] duration-300 hover:border-accent/60 hover:shadow-[0_0_55px_14px_rgba(56,217,255,0.32)] ${
+      className={`glass-panel w-full max-w-md rounded-2xl p-7 transition-[box-shadow,border-color] duration-300 hover:border-accent/60 hover:shadow-[0_0_55px_14px_rgba(184,255,53,0.28)] ${
         topic.side === "right" ? "ml-auto" : "mr-auto"
       }`}
     >

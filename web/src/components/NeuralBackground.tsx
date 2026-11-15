@@ -18,8 +18,8 @@ const TOPIC_ORDER = [
   "crm-anbindung",
 ];
 
-const COLOR_PULSE = 0x38d9ff;
-const COLOR_TRACE = 0x468cff;
+const COLOR_PULSE = 0xb8ff35;
+const COLOR_TRACE = 0x6ea028;
 const BG_COLOR = 0x060b18;
 const SPHERE_RADIUS = 5.5;
 const NEIGHBORS_PER_NODE = 3;
@@ -148,8 +148,8 @@ const NeuralBackground = forwardRef<NeuralBackgroundHandle>(function NeuralBackg
       const ctx = c.getContext("2d")!;
       const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
       grad.addColorStop(0, "rgba(255,255,255,1)");
-      grad.addColorStop(coreStop, `rgba(56,217,255,${edgeAlpha})`);
-      grad.addColorStop(1, "rgba(56,217,255,0)");
+      grad.addColorStop(coreStop, `rgba(184,255,53,${edgeAlpha})`);
+      grad.addColorStop(1, "rgba(184,255,53,0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, size, size);
       return new THREE.CanvasTexture(c);

@@ -8,6 +8,7 @@ import RoadmapCard from "./RoadmapCard";
 import AuditSection from "./AuditSection";
 import TypewriterHeading from "./TypewriterHeading";
 import SpeakerTeaser from "./SpeakerTeaser";
+import LichtbandSektion from "./LichtbandSektion";
 
 // three.js + GSAP gehören nicht ins hydrations-kritische Bundle — gleiche
 // Behandlung wie NeuralBackground.
@@ -46,6 +47,8 @@ export default function MainView({
           </p>
         </div>
       </section>
+
+      <LichtbandSektion onOpenContact={onOpenContact} />
 
       <AuditSection onOpenContact={onOpenContact} />
 
