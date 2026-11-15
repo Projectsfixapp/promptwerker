@@ -14,6 +14,7 @@ import AppointmentFormReveal from "./AppointmentFormReveal";
 // gates hydration/TTI — this pulls NeuralBackground into its own chunk, loaded
 // client-side only, so it stops competing with critical-path JS on first load.
 const NeuralBackground = dynamic(() => import("./NeuralBackground"), { ssr: false });
+const Lichtbaender = dynamic(() => import("./Lichtbaender"), { ssr: false });
 
 export default function SiteShell() {
   const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
@@ -81,6 +82,7 @@ export default function SiteShell() {
   return (
     <div className="relative">
       <NeuralBackground ref={backgroundRef} />
+      <Lichtbaender />
       <div className="relative z-10">
         <MainView
           onSelectTopic={setActiveTopicId}
