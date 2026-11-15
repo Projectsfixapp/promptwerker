@@ -74,6 +74,18 @@ export default function SiteShell() {
     return () => window.removeEventListener("pw-termin", beiTermin);
   }, []);
 
+  /* Kontakt-Tabs in Kopf- und Fußnavigation feuern "pw-kontakt". */
+  useEffect(() => {
+    function beiKontakt(e: Event) {
+      e.preventDefault();
+      setContactOrigin(null);
+      setContactMeta({});
+      setShowContact(true);
+    }
+    window.addEventListener("pw-kontakt", beiKontakt);
+    return () => window.removeEventListener("pw-kontakt", beiKontakt);
+  }, []);
+
   function handleBack() {
     if (activeTopicId) backgroundRef.current?.highlightTopic(activeTopicId);
     setActiveTopicId(null);

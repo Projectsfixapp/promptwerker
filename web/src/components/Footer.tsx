@@ -1,3 +1,4 @@
+import FussTabs from "./FussTabs";
 import Link from "next/link";
 import AnsprechpartnerCard from "./AnsprechpartnerCard";
 import FooterContactForm from "./FooterContactForm";
@@ -46,6 +47,7 @@ export default function Footer() {
   return (
     <footer className="glass-panel-light relative mx-4 mb-6 overflow-hidden rounded-3xl px-6 py-12 sm:mx-8 sm:px-10">
       <h2 className="sr-only">Seitenfuß</h2>
+      <FussTabs />
 
       {/* Setzt sich beim Erreichen des Footers zusammen und öffnet die
           Ansprechpartner-Karte — Client-Insel im Server-Footer. */}

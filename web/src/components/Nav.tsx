@@ -3,7 +3,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { MotionConfig, motion } from "motion/react";
 import { topics } from "@/lib/topics";
+import { TABS, TabSymbol, aktiverTab, ueberlagerungAbfangen, type TabSchluessel } from "./navTabs";
 import { bottomCards } from "@/lib/bottomCards";
 
 /* Hauptmenü.
@@ -15,12 +17,54 @@ import { bottomCards } from "@/lib/bottomCards";
 
 type MenuEintrag = { href: string; label: string };
 
+function tabKlasse(an: boolean) {
+  return `relative flex flex-col items-center gap-0.5 rounded-full px-4 pb-1.5 pt-2 text-[11px] font-semibold transition-colors ${
+    an ? "text-accent" : "text-ink hover:text-accent"
+  }`;
+}
+
+/* Lichtkegel von der Oberkante: helle Lime-Leiste plus nach unten
+   auslaufender Kegel. layoutId lässt ihn zwischen den Tabs gleiten. */
+function Lichtkegel() {
+  return (
+    <motion.span
+      layoutId="kopf-lichtkegel"
+      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 h-full"
+    >
+      <span className="absolute left-1/2 top-0 h-[3px] w-7 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_12px_3px_rgba(184,255,53,0.7)]" />
+      <span
+        className="absolute inset-x-1 top-0 h-full"
+        style={{
+          clipPath: "polygon(32% 0, 68% 0, 100% 100%, 0 100%)",
+          background: "linear-gradient(to bottom, rgba(184,255,53,0.42), rgba(184,255,53,0.06) 75%, transparent)",
+        }}
+      />
+    </motion.span>
+  );
+}
+
 export default function Nav() {
   const menuId = useId();
   const [leistungenOpen, setLeistungenOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  const [ueber, setUeber] = useState<TabSchluessel | null>(null);
+  const lichtAuf = ueber ?? aktiverTab(pathname);
+  // Das Untermenü liegt außerhalb des Tab-Streifens (der schneidet den
+  // Lichtkegel per overflow-hidden ab) – daher kurz verzögert schließen,
+  // damit die Maus die Lücke zum Menü überqueren kann.
+  const schliessTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  function oeffneLeistungen() {
+    if (schliessTimer.current) clearTimeout(schliessTimer.current);
+    setLeistungenOpen(true);
+  }
+  function schliesseSpaeter() {
+    if (schliessTimer.current) clearTimeout(schliessTimer.current);
+    schliessTimer.current = setTimeout(() => setLeistungenOpen(false), 180);
+  }
 
   const leistungen: MenuEintrag[] = topics
     .filter((topic) => topic.enabled)
@@ -73,38 +117,92 @@ export default function Nav() {
       aria-label="Hauptmenü"
       className="fixed right-4 top-6 z-50 sm:right-8 sm:top-8"
     >
-      {/* Desktop */}
-      <div
-        onClick={schliesseBeiLinkKlick}
-        className="glass-panel hidden items-center gap-1 rounded-full px-2 py-2 sm:flex"
-        style={{ background: "rgba(10, 18, 38, 0.72)" }}
-      >
+      {/* Desktop: Glas-Tabs, ein Lime-Lichtkegel fällt von oben auf den
+          aktiven bzw. überfahrenen Eintrag (motion layoutId gleitet mit). */}
+      <MotionConfig reducedMotion="user">
         <div
-          className="relative"
-          onMouseEnter={() => setLeistungenOpen(true)}
-          onMouseLeave={() => setLeistungenOpen(false)}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node)) {
-              setLeistungenOpen(false);
-            }
-          }}
+          onClick={schliesseBeiLinkKlick}
+          onMouseLeave={() => setUeber(null)}
+          className="glass-panel hidden items-center gap-0.5 rounded-full px-2 py-1.5 sm:flex"
+          style={{ background: "rgba(10, 18, 38, 0.72)" }}
         >
-          <button
-            type="button"
-            aria-expanded={leistungenOpen}
-            aria-controls={menuId}
-            onClick={() => setLeistungenOpen((offen) => !offen)}
-            className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-ink transition-colors hover:text-accent"
+          <div className="relative flex items-center gap-0.5 overflow-hidden rounded-full">
+            <Link
+              href="/"
+              aria-current={istAktiv("/") ? "page" : undefined}
+              onMouseEnter={() => setUeber("start")}
+              onFocus={() => setUeber("start")}
+              className={tabKlasse(lichtAuf === "start")}
+            >
+              {lichtAuf === "start" && <Lichtkegel />}
+              <TabSymbol schluessel="start" />
+              Start
+            </Link>
+
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                setUeber("leistungen");
+                oeffneLeistungen();
+              }}
+              onMouseLeave={schliesseSpaeter}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+                  setLeistungenOpen(false);
+                }
+              }}
+            >
+              <button
+                type="button"
+                aria-expanded={leistungenOpen}
+                aria-controls={menuId}
+                onFocus={() => setUeber("leistungen")}
+                onClick={() => setLeistungenOpen((offen) => !offen)}
+                className={tabKlasse(lichtAuf === "leistungen")}
+              >
+                {lichtAuf === "leistungen" && <Lichtkegel />}
+                <TabSymbol schluessel="leistungen" />
+                <span className="flex items-center gap-1">
+                  Leistungen
+                  <span aria-hidden="true" className="text-[8px] leading-none">
+                    {leistungenOpen ? "▲" : "▼"}
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            {(["ueber-uns", "speaker"] as const).map((schluessel) => (
+              <Link
+                key={schluessel}
+                href={TABS[schluessel].href}
+                aria-current={istAktiv(TABS[schluessel].href) ? "page" : undefined}
+                onMouseEnter={() => setUeber(schluessel)}
+                onFocus={() => setUeber(schluessel)}
+                className={tabKlasse(lichtAuf === schluessel)}
+              >
+                {lichtAuf === schluessel && <Lichtkegel />}
+                <TabSymbol schluessel={schluessel} />
+                {TABS[schluessel].label}
+              </Link>
+            ))}
+          </div>
+
+          <Link
+            href="/?kontakt=1"
+            onClick={(event) => ueberlagerungAbfangen(event, "kontakt")}
+            className="ml-1 flex items-center gap-2 rounded-full bg-accent py-2 pl-2 pr-4 text-sm font-semibold text-accent-ink shadow-[0_0_24px_rgba(184,255,53,0.45)] transition-transform hover:scale-[1.03]"
           >
-            Leistungen
-            <span aria-hidden="true" className="text-[10px] leading-none">
-              {leistungenOpen ? "▲" : "▼"}
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#11160a] text-accent">
+              <TabSymbol schluessel="kontakt" groesse={15} />
             </span>
-          </button>
+            Kontakt
+          </Link>
 
           {leistungenOpen && (
             <div
               id={menuId}
+              onMouseEnter={oeffneLeistungen}
+              onMouseLeave={schliesseSpaeter}
               className="glass-panel absolute right-0 top-full mt-2 w-72 rounded-2xl p-2"
               style={{ background: "rgba(10, 18, 38, 0.94)" }}
             >
@@ -142,28 +240,7 @@ export default function Nav() {
             </div>
           )}
         </div>
-
-        <Link
-          href="/ueber-uns"
-          aria-current={istAktiv("/ueber-uns") ? "page" : undefined}
-          className="rounded-full px-4 py-2 text-sm font-semibold text-ink transition-colors hover:text-accent aria-[current=page]:text-accent"
-        >
-          Über uns
-        </Link>
-        <Link
-          href="/dennis-beichert"
-          aria-current={istAktiv("/dennis-beichert") ? "page" : undefined}
-          className="rounded-full px-4 py-2 text-sm font-semibold text-ink transition-colors hover:text-accent aria-[current=page]:text-accent"
-        >
-          Speaker
-        </Link>
-        <Link
-          href="/?kontakt=1"
-          className="ml-1 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-accent-ink transition-transform hover:scale-[1.03]"
-        >
-          Kontakt
-        </Link>
-      </div>
+      </MotionConfig>
 
       {/* Mobil */}
       <div className="sm:hidden" onClick={schliesseBeiLinkKlick}>
@@ -236,6 +313,7 @@ export default function Nav() {
               </Link>
               <Link
                 href="/?kontakt=1"
+                onClick={(event) => ueberlagerungAbfangen(event, "kontakt")}
                 className="mt-2 block rounded-full bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-ink"
               >
                 Kontakt
