@@ -8,7 +8,7 @@ import { baseUrl } from "@/lib/legal";
 
 const titel = "Video-Workshop: Deine KI-Roadmap im Selbststudium";
 const beschreibung =
-  "Video-Workshop für 99 €: In eigenem Tempo zur priorisierten KI-Roadmap für den eigenen Betrieb — welche Prozesse sich lohnen, in welcher Reihenfolge, mit welchem Aufwand.";
+  "Video-Workshop für 99 € zzgl. USt.: In eigenem Tempo zur priorisierten KI-Roadmap für den eigenen Betrieb — welche Prozesse sich lohnen, in welcher Reihenfolge, mit welchem Aufwand.";
 
 export const metadata: Metadata = {
   title: `${titel} — promptwerker`,

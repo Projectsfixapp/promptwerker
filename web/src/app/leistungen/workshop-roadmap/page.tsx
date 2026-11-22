@@ -22,7 +22,7 @@ export default function WorkshopRoadmapPage() {
         </Link>
 
         <span className="mt-8 block text-xs font-semibold uppercase tracking-wider text-[color:var(--color-magenta)]">
-          Video-Workshop · 99€
+          Video-Workshop · 99 € zzgl. USt.
         </span>
         <h1 className="mt-3 text-4xl sm:text-5xl">Deine Roadmap im Selbststudium</h1>
         <p className="mt-5 max-w-xl font-card-body text-lg leading-relaxed text-[color:var(--color-paper-body)]">
@@ -66,9 +66,9 @@ export default function WorkshopRoadmapPage() {
 
       <section className="mx-auto max-w-3xl px-6 py-16 text-center">
         <div className="glass-panel-light rounded-3xl p-10">
-          <h2 className="text-2xl sm:text-3xl">Jetzt für 99€ sichern</h2>
+          <h2 className="text-2xl sm:text-3xl">Jetzt für 99 € netto sichern</h2>
           <p className="mx-auto mt-4 max-w-xl font-card-body text-sm leading-relaxed text-[color:var(--color-paper-body)] sm:text-base">
-            Einmalig 99€, lebenslanger Zugriff. Zahlung folgt in Kürze per Link — bis dahin
+            Einmalig 99 € zzgl. USt., lebenslanger Zugriff. Zahlung folgt in Kürze per Link — bis dahin
             merken wir deine Anfrage direkt vor.
           </p>
           <button
@@ -77,7 +77,7 @@ export default function WorkshopRoadmapPage() {
             className="mt-7 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
             style={{ background: "var(--color-magenta)" }}
           >
-            Jetzt für 99€ kaufen
+            Jetzt für 99 € netto kaufen
           </button>
         </div>
       </section>
@@ -87,8 +87,8 @@ export default function WorkshopRoadmapPage() {
           <ContactFormReveal
             origin={null}
             onClose={() => setShowContact(false)}
-            heading="Workshop-Kauf (99€)"
-            subject="Workshop-Kauf (99€)"
+            heading="Workshop-Kauf (99 € zzgl. USt.)"
+            subject="Workshop-Kauf (99 € zzgl. USt.)"
           />
         )}
       </AnimatePresence>

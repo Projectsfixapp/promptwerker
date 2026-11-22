@@ -46,7 +46,7 @@ export default function RoadmapCard({
           href="/leistungen/workshop-roadmap"
           className="glass-button-liquid rounded-xl px-4 py-3 text-center text-sm font-semibold text-ink"
         >
-          Workshop (99€)
+          Workshop (99 € zzgl. USt.)
         </Link>
         <button
           type="button"

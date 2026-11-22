@@ -17,7 +17,7 @@ Einzelunternehmen von Dennis Beichert (better than e-commerce D. Beichert), Sitz
 - [Schulungen & Fachvorträge](https://promptwerker.de/leistungen/schulungen-fachvortraege): Kompetenzaufbau im Team, auch mit Blick auf Art. 4 EU AI Act.
 - [Use Cases](https://promptwerker.de/leistungen/use-cases): Anwendungsfälle aus echten Kundenprojekten.
 - [3D-Scroll-Websites](https://promptwerker.de/leistungen/3d-scroll-websites): Scroll-getriebene WebGL-Seiten, bei denen sich der Inhalt beim Scrollen aufbaut — in Echtzeit gerendert, ohne Hintergrundvideo, mit Textfassung als Rückfallebene.
-- [Workshop: Roadmap im Selbststudium](https://promptwerker.de/leistungen/workshop-roadmap): Video-Workshop für 99 €.
+- [Workshop: Roadmap im Selbststudium](https://promptwerker.de/leistungen/workshop-roadmap): Video-Workshop für 99 € zzgl. USt.
 
 ## Demos
 
