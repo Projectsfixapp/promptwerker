@@ -6,7 +6,7 @@ import TypewriterHeading from "@/components/TypewriterHeading";
 import SpeakerAnfrage from "@/components/speaker/SpeakerAnfrage";
 import { Auftritt, BewegungsRahmen, KreisReveal, SeitenEintritt } from "@/components/speaker/Bewegung";
 import { anbieter, baseUrl } from "@/lib/legal";
-import { buch } from "@/lib/buch";
+import { buch, zweitesBuch } from "@/lib/buch";
 import { ablauf, buehnenBild, logbuch, projekte, publikumsnutzen, speakerFaq, speakerPfad, talks, workshopBild } from "@/lib/speaker";
 
 /* Speaker-Seite Dennis Beichert — eigene Bühne innerhalb von promptwerker.de.
@@ -59,7 +59,7 @@ const strukturierteDaten = {
       name: anbieter.person,
       url,
       image: `${baseUrl}${buehnenBild}`,
-      jobTitle: "Gründer von promptwerker, KI-Speaker",
+      jobTitle: "KI-Experte für Unternehmenstransformation, souveräne KI-Infrastruktur und agentische KI Mitarbeiter, Unternehmer, Speaker und Sachbuchautor.",
       worksFor: { "@id": `${baseUrl}/#organisation` },
       knowsAbout: ["KI-Agenten", "Prozessautomatisierung", "E-Commerce", "Retrieval Augmented Generation", "Wissensgraphen", "KI-Telefonassistenz", "Datenschutz bei KI"],
     },
@@ -73,6 +73,18 @@ const strukturierteDaten = {
       numberOfPages: buch.seiten,
       inLanguage: "de-DE",
       image: `${baseUrl}${buch.cover}`,
+      author: { "@id": `${url}#person` },
+    },
+    {
+      "@type": "Book",
+      "@id": `${url}#buch-valley`,
+      name: zweitesBuch.titel,
+      alternativeHeadline: zweitesBuch.untertitel,
+      isbn: zweitesBuch.isbn.replace(/-/g, ""),
+      bookFormat: "https://schema.org/Paperback",
+      numberOfPages: zweitesBuch.seiten,
+      inLanguage: "de-DE",
+      url: `${baseUrl}${zweitesBuch.landingpage}`,
       author: { "@id": `${url}#person` },
     },
     {
@@ -139,8 +151,7 @@ export default function DennisBeichertPage() {
             <div className="lg:col-span-7">
               <div>
                 <p className="sp-label text-[color:var(--sp-muted)]">
-                  Dennis Beichert <span className="text-[color:var(--sp-ziffer)]">/</span> Keynote Speaker{" "}
-                  <span className="text-[color:var(--sp-ziffer)]">/</span> KI-Experte aus der Praxis
+                  Dennis Beichert <span className="text-[color:var(--sp-ziffer)]">/</span> KI-Experte für Unternehmenstransformation, souveräne KI-Infrastruktur und agentische KI Mitarbeiter, Unternehmer, Speaker und Sachbuchautor.
                 </p>
               </div>
               <div>
@@ -522,6 +533,30 @@ export default function DennisBeichertPage() {
                   </Link>
                 </div>
                 <p className="font-card-body text-xs text-[color:var(--sp-ziffer)]">{buch.kiHinweis}</p>
+                <div className="border-t border-[color:var(--sp-stroke)] pt-6">
+                  <p className="sp-label text-[color:var(--sp-ziffer)]">Auch erschienen</p>
+                  <h3 className="sp-display mt-2 text-2xl sm:text-3xl">{zweitesBuch.titel}</h3>
+                  <p className="mt-1 font-card-body text-base text-[color:var(--sp-muted)]">{zweitesBuch.untertitel}</p>
+                  <p className="mt-3 font-card-body text-sm text-[color:var(--sp-muted)]">
+                    {zweitesBuch.seiten} Seiten · {zweitesBuch.preis} · ISBN {zweitesBuch.isbn} · {zweitesBuch.verlag}
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-center gap-4">
+                    <a
+                      href={zweitesBuch.shopUrl}
+                      target="_blank"
+                      rel="noopener"
+                      className="inline-flex min-h-[44px] items-center border border-[color:var(--sp-lime)] px-6 font-heading text-sm uppercase tracking-wide text-[color:var(--sp-text)]"
+                    >
+                      Bei epubli kaufen
+                    </a>
+                    <Link
+                      href={zweitesBuch.landingpage}
+                      className="inline-flex min-h-[44px] items-center font-card-body text-sm text-[color:var(--sp-muted)] underline underline-offset-4"
+                    >
+                      Mehr zum Buch
+                    </Link>
+                  </div>
+                </div>
               </Auftritt>
             </div>
           </div>

@@ -17,8 +17,8 @@ export const buch = {
   seiten: 124,
   format: "Paperback, 15,5 × 22 cm",
   verlag: "BoD · Books on Demand",
-  status: "erscheint" as BuchStatus,
-  shopUrl: null as string | null,
+  status: "lieferbar" as BuchStatus,
+  shopUrl: "https://buchshop.bod.de/dein-chaos-hat-jetzt-ki-dennis-beichert-9783696758769" as string | null,
   cover: "/buch/dein-chaos-hat-jetzt-ki-cover.webp",
   coverBreite: 600,
   coverHoehe: 910,
@@ -33,4 +33,17 @@ export const buch = {
   ],
   bonus: "Mit 90-Tage-Plan und 12 Arbeitsblättern zum direkten Ausfüllen",
   kiHinweis: "Mit Unterstützung von KI-Agenten erarbeitet und geschrieben; das Coverbild ist KI-generiert.",
+} as const;
+
+/* Zweites Buch — nur geprüfte Stammdaten (epubli-Shop, 30.11.2026).
+   Eigene Landingpage /buch/der-neue-kollege (QR-Ziel im Buch). */
+export const zweitesBuch = {
+  titel: "Der neue Kollege aus dem Valley",
+  untertitel: "Ist dein Job noch sicher?",
+  isbn: "978-3-565-89271-6",
+  preis: "24,99 €",
+  seiten: 312,
+  verlag: "epubli",
+  shopUrl: "https://www.epubli.com/shop/der-neue-kollege-aus-dem-valley-9783565892716",
+  landingpage: "/buch/der-neue-kollege",
 } as const;
