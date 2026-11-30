@@ -22,7 +22,8 @@ const archivoBlack = Archivo_Black({
   display: "swap",
 });
 
-const titel = "Dennis Beichert — KI-Speaker aus der Praxis";
+const titel =
+  "Dennis Beichert — KI-Experte für Unternehmenstransformation, souveräne KI-Infrastruktur und agentische KI Mitarbeiter, Unternehmer, Speaker und Sachbuchautor.";
 const beschreibung =
   "Keynotes zu KI-Agenten, KI im Mittelstand und E-Commerce mit KI: Dennis Beichert, Unternehmer und Gründer von promptwerker, zeigt auf der Bühne, was in echten Projekten funktioniert und was nicht.";
 const url = `${baseUrl}${speakerPfad}`;
@@ -512,6 +513,7 @@ export default function DennisBeichertPage() {
                 </dl>
                 <div className="flex flex-wrap items-center gap-4">
                   {buch.shopUrl ? (
+                    <>
                     <a
                       href={buch.shopUrl}
                       target="_blank"
@@ -520,6 +522,13 @@ export default function DennisBeichertPage() {
                     >
                       Im BoD-Buchshop kaufen
                     </a>
+                    <a href={buch.amazonUrl} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center border border-[color:var(--sp-stroke)] px-6 font-heading text-sm uppercase tracking-wide text-[color:var(--sp-text)]">
+                      Bei Amazon
+                    </a>
+                    <a href={buch.thaliaUrl} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center border border-[color:var(--sp-stroke)] px-6 font-heading text-sm uppercase tracking-wide text-[color:var(--sp-text)]">
+                      Bei Thalia
+                    </a>
+                    </>
                   ) : (
                     <p className="font-card-body text-sm text-[color:var(--sp-muted)]">
                       {buch.format} bei {buch.verlag}. Bestellbar in jeder Buchhandlung über die ISBN, sobald der Titel gelistet ist.
@@ -548,6 +557,12 @@ export default function DennisBeichertPage() {
                       className="inline-flex min-h-[44px] items-center border border-[color:var(--sp-lime)] px-6 font-heading text-sm uppercase tracking-wide text-[color:var(--sp-text)]"
                     >
                       Bei epubli kaufen
+                    </a>
+                    <a href={zweitesBuch.amazonUrl} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center border border-[color:var(--sp-stroke)] px-6 font-heading text-sm uppercase tracking-wide text-[color:var(--sp-text)]">
+                      Bei Amazon
+                    </a>
+                    <a href={zweitesBuch.thaliaUrl} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center border border-[color:var(--sp-stroke)] px-6 font-heading text-sm uppercase tracking-wide text-[color:var(--sp-text)]">
+                      Bei Thalia
                     </a>
                     <Link
                       href={zweitesBuch.landingpage}

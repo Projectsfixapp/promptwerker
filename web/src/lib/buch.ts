@@ -19,6 +19,9 @@ export const buch = {
   verlag: "BoD · Books on Demand",
   status: "lieferbar" as BuchStatus,
   shopUrl: "https://buchshop.bod.de/dein-chaos-hat-jetzt-ki-dennis-beichert-9783696758769" as string | null,
+  /* Amazon + Thalia live geprüft 30.11.2026 (Titel, ISBN, Preis, Warenkorb). */
+  amazonUrl: "https://www.amazon.de/dp/3696758760",
+  thaliaUrl: "https://www.thalia.de/shop/home/artikeldetails/A1082772591",
   cover: "/buch/dein-chaos-hat-jetzt-ki-cover.webp",
   coverBreite: 600,
   coverHoehe: 910,
@@ -45,5 +48,7 @@ export const zweitesBuch = {
   seiten: 312,
   verlag: "epubli",
   shopUrl: "https://www.epubli.com/shop/der-neue-kollege-aus-dem-valley-9783565892716",
+  amazonUrl: "https://www.amazon.de/dp/3565892714",
+  thaliaUrl: "https://www.thalia.de/shop/home/artikeldetails/A1082805166",
   landingpage: "/buch/der-neue-kollege",
 } as const;

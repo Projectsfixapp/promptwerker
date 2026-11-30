@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage, { LegalLink, LegalNote, LegalSection } from "@/components/LegalPage";
 import { baseUrl } from "@/lib/legal";
+import { zweitesBuch } from "@/lib/buch";
 
 /* Landingpage zum Buch „Der neue Kollege aus dem Valley“ (Dennis Beichert, 2026).
    Ziel des QR-Codes in der Buchmitte (nach Teil 2). Die Adresse ist gedruckt:
@@ -78,6 +79,15 @@ export default function BuchKollegePage() {
             ))}
           </ul>
         )}
+      </LegalSection>
+
+      <LegalSection titel="Wo du das Buch bekommst">
+        <p>
+          Taschenbuch, {zweitesBuch.seiten} Seiten, {zweitesBuch.preis}, ISBN {zweitesBuch.isbn}. Erhältlich bei{" "}
+          <LegalLink href={zweitesBuch.shopUrl}>epubli</LegalLink>,{" "}
+          <LegalLink href={zweitesBuch.amazonUrl}>Amazon</LegalLink> und{" "}
+          <LegalLink href={zweitesBuch.thaliaUrl}>Thalia</LegalLink> sowie in jeder Buchhandlung über die ISBN.
+        </p>
       </LegalSection>
 
       <LegalSection titel="Fragen zum Buch">
