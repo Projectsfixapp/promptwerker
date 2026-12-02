@@ -14,7 +14,7 @@ import {
 import { kursById, positionFuerKurs, positionFuerProgramm } from "@/lib/admin/katalog";
 import { heuteIso, parseEuro, plusTage } from "@/lib/admin/betraege";
 import { belegPdfBuffer, standardTexte } from "@/lib/admin/renderPdf";
-import { istSmtpKonfiguriert, sendeBelegMail } from "@/lib/mailer";
+import { belegVersandSperre, sendeBelegMail } from "@/lib/mailer";
 
 const f = (d: FormData, k: string, max = 2000) => String(d.get(k) ?? "").trim().slice(0, max);
 
@@ -220,7 +220,8 @@ export async function sendenAction(daten: FormData) {
   const ziel = `/admin/belege/${id}`;
   if (b!.status === "entwurf") fehler(ziel, "Erst prüfen und festschreiben, dann senden.");
   if (b!.status === "storniert") fehler(ziel, "Stornierte Belege werden nicht versendet.");
-  if (!istSmtpKonfiguriert()) fehler(ziel, "SMTP ist nicht konfiguriert, Versand nicht möglich.");
+  const sperre = belegVersandSperre();
+  if (sperre) fehler(ziel, sperre);
   const an = f(daten, "an", 200);
   if (!EMAIL.test(an)) fehler(ziel, "Empfängeradresse ungültig.");
   // Versendet wird ausschließlich das beim Festschreiben abgelegte PDF.

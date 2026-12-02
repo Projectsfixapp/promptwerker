@@ -27,6 +27,7 @@ direkt an den Kunden senden. Kursblätter (OnePager) werden automatisch angehän
 | `ADMIN_SECRET` | Signatur des Sitzungs-Cookies, mind. 32 Zeichen (`openssl rand -hex 32`) |
 | `ADMIN_DATA_DIR` | Ablage (`/data` im Container, Volume `./data/admin`) |
 | `SMTP_*` | Versand, wie Kontaktformular |
+| `BELEG_SMTP_USER`, `BELEG_SMTP_PASS` (+ optional `_HOST`, `_PORT`, `_FROM`) | Eigener Zugang für Angebote/Rechnungen. Kunden bekommen Belege nur von einer `@promptwerker.de`-Adresse; lautet der Absender auf eine andere Domain, sperrt der Admin den Versand. |
 
 Ohne `ADMIN_PASSWORD`/`ADMIN_SECRET` ist der Admin-Bereich abgeschaltet.
 Host-Ordner vor dem ersten Start: `mkdir -p data/admin && chown 1001:1001 data/admin`.

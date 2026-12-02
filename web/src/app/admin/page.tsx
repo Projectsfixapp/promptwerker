@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { alleBelege, alleKunden, einstellungen } from "@/lib/admin/store";
 import { summen, euro, datumDe } from "@/lib/admin/betraege";
-import { istSmtpKonfiguriert } from "@/lib/mailer";
+import { belegVersandSperre } from "@/lib/mailer";
 import Rahmen from "./Rahmen";
 import { Karte, Kopf, knopfLime, knopfLeise, Status } from "./ui";
 
@@ -17,7 +17,7 @@ async function Inhalt() {
   const [belege, kunden, einst] = await Promise.all([alleBelege(), alleKunden(), einstellungen()]);
   const name = new Map(kunden.map((k) => [k.id, k.firma]));
   const hinweise: string[] = [];
-  if (!istSmtpKonfiguriert()) hinweise.push("SMTP ist nicht konfiguriert: Versand nicht möglich.");
+  { const sperre = belegVersandSperre(); if (sperre) hinweise.push(sperre); }
   if (!einst.iban) hinweise.push("Bankverbindung fehlt: Rechnungen lassen sich nicht festschreiben (Einstellungen).");
   return (
     <>

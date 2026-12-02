@@ -34,6 +34,14 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       ADMIN_SECRET: ${ADMIN_SECRET:-}
       ADMIN_DATA_DIR: /data
+      # Eigener Versandzugang für Angebote/Rechnungen (kontakt@promptwerker.de).
+      # Ohne ihn sperrt der Admin den Versand, falls SMTP_FROM keine
+      # promptwerker-Adresse ist.
+      BELEG_SMTP_HOST: ${BELEG_SMTP_HOST:-}
+      BELEG_SMTP_PORT: ${BELEG_SMTP_PORT:-}
+      BELEG_SMTP_USER: ${BELEG_SMTP_USER:-}
+      BELEG_SMTP_PASS: ${BELEG_SMTP_PASS:-}
+      BELEG_SMTP_FROM: ${BELEG_SMTP_FROM:-}
     # Kunden, Belege, Nummernkreis. Host-Ordner muss UID 1001 gehören
     # (chown 1001:1001), sonst kann der Container nicht schreiben.
     volumes:

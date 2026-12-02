@@ -137,9 +137,49 @@ export type BelegMail = {
   anhaenge: { dateiname: string; inhalt: Buffer }[];
 };
 
+/* Kunden bekommen Belege nur von einer promptwerker-Adresse. Das
+   Kontaktformular darf intern über ein fremdes Postfach laufen (Absender
+   sieht nur Dennis), Angebote und Rechnungen nicht. Eigener Zugang über
+   BELEG_SMTP_*; fehlt er, gilt SMTP_*, aber nur wenn dessen Absender
+   ebenfalls auf die promptwerker-Domain lautet. */
+const BELEG_DOMAIN = anbieter.email.split("@")[1].toLowerCase();
+
+function belegAbsender(): string {
+  const eigen = process.env.BELEG_SMTP_USER && process.env.BELEG_SMTP_PASS;
+  if (eigen) return process.env.BELEG_SMTP_FROM || (process.env.BELEG_SMTP_USER as string);
+  return process.env.SMTP_FROM || process.env.SMTP_USER || "";
+}
+
+/** null = Versand möglich, sonst der Grund für die Sperre. */
+export function belegVersandSperre(): string | null {
+  const eigen = Boolean(process.env.BELEG_SMTP_USER && process.env.BELEG_SMTP_PASS);
+  if (!eigen && !istSmtpKonfiguriert()) return "SMTP ist nicht konfiguriert, Versand gesperrt.";
+  const absender = belegAbsender().trim().toLowerCase();
+  if (!absender.endsWith(`@${BELEG_DOMAIN}`)) {
+    return `Versand gesperrt: Absender ist keine @${BELEG_DOMAIN}-Adresse. Zugang zu ${anbieter.email} als BELEG_SMTP_USER/BELEG_SMTP_PASS eintragen (siehe docs/ADMIN.md). Bis dahin PDF herunterladen und selbst senden.`;
+  }
+  return null;
+}
+
+let belegTransporter: Transporter | null = null;
+function getBelegTransporter(): Transporter {
+  if (!(process.env.BELEG_SMTP_USER && process.env.BELEG_SMTP_PASS)) return getTransporter();
+  if (belegTransporter) return belegTransporter;
+  const port = Number(process.env.BELEG_SMTP_PORT || process.env.SMTP_PORT || 465);
+  belegTransporter = nodemailer.createTransport({
+    host: process.env.BELEG_SMTP_HOST || process.env.SMTP_HOST,
+    port,
+    secure: port === 465,
+    auth: { user: process.env.BELEG_SMTP_USER as string, pass: process.env.BELEG_SMTP_PASS as string },
+  });
+  return belegTransporter;
+}
+
 export async function sendeBelegMail(mail: BelegMail): Promise<string> {
-  const mailer = getTransporter();
-  const absender = process.env.SMTP_FROM ?? process.env.SMTP_USER ?? anbieter.email;
+  const sperre = belegVersandSperre();
+  if (sperre) throw new Error(sperre);
+  const mailer = getBelegTransporter();
+  const absender = belegAbsender();
   const info = await mailer.sendMail({
     from: `"${anbieter.person} · promptwerker" <${absender}>`,
     replyTo: anbieter.email,

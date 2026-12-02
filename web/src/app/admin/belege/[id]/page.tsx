@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { beleg, kunde } from "@/lib/admin/store";
 import { datumDe, euro, summen } from "@/lib/admin/betraege";
 import { anbieter } from "@/lib/legal";
-import { istSmtpKonfiguriert } from "@/lib/mailer";
+import { belegVersandSperre } from "@/lib/mailer";
 import Rahmen from "../../Rahmen";
 import { belegSpeichernAction, festschreibenAction, kopierenAction, sendenAction, statusAction } from "../../actions";
 import { feld, knopf, knopfLeise, knopfLime, label, Karte, Kopf, Meldung, Status } from "../../ui";
@@ -133,7 +133,7 @@ async function Inhalt({ id, fehler, ok }: { id: string } & SP) {
           {!entwurf && b.status !== "storniert" ? (
             <Karte className="border-[#B8FF35]">
               <h2 className="mb-2 font-[family-name:var(--font-disket)] text-base font-bold">2. An den Kunden senden</h2>
-              {!istSmtpKonfiguriert() ? <p className="mb-3 text-sm text-[#B42318]">SMTP nicht konfiguriert, Versand gesperrt.</p> : null}
+              {belegVersandSperre() ? <p className="mb-3 text-sm text-[#B42318]">{belegVersandSperre()}</p> : null}
               <form action={sendenAction} className="space-y-3">
                 <input type="hidden" name="id" value={b.id} />
                 <div>
