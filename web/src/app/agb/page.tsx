@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import LegalPage, { LegalLink, LegalNote, LegalSection } from "@/components/LegalPage";
 import { anbieter, baseUrl } from "@/lib/legal";
+import { ogBild } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "AGB — promptwerker",
+  title: "AGB",
   description:
     "Allgemeine Geschäftsbedingungen von promptwerker für KI-Beratung, Entwicklung und Betrieb: Leistungen, Mitwirkung, Preise, Nutzungsrechte, Haftung — B2B, Preise netto.",
   alternates: { canonical: "/agb" },
   openGraph: {
+    images: ogBild,
     title: "AGB — promptwerker",
     description:
       "Allgemeine Geschäftsbedingungen für KI-Beratung, Entwicklung und Betrieb — ausschließlich für Unternehmer nach § 14 BGB.",

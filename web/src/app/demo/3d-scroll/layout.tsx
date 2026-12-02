@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { baseUrl } from "@/lib/legal";
+import { ogBild } from "@/lib/og";
 
 /* Die Demo-Seite ist eine Client-Komponente (three.js über dynamic mit
    ssr:false) und kann deshalb selbst kein `metadata` exportieren. Dieses
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   description: beschreibung,
   alternates: { canonical: "/demo/3d-scroll" },
   openGraph: {
+    images: ogBild,
     title: `${titel} — promptwerker`,
     description: beschreibung,
     url: `${baseUrl}/demo/3d-scroll`,

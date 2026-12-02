@@ -34,6 +34,7 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       ADMIN_SECRET: ${ADMIN_SECRET:-}
       ADMIN_DATA_DIR: /data
+      STATISTIK_LOG_DIR: /logs
       # Eigener Versandzugang für Angebote/Rechnungen (kontakt@promptwerker.de).
       # Ohne ihn sperrt der Admin den Versand, falls SMTP_FROM keine
       # promptwerker-Adresse ist.
@@ -46,6 +47,9 @@ services:
     # (chown 1001:1001), sonst kann der Container nicht schreiben.
     volumes:
       - ./data/admin:/data
+      # Zugriffsprotokolle von Caddy (MFS-Stack) für die Statistik, nur lesend.
+      # Caddy schreibt sie nach /data/access im Volume mitfrauschmidt_caddy_data.
+      - /var/lib/docker/volumes/mitfrauschmidt_caddy_data/_data/access:/logs:ro
     networks:
       - mitfrauschmidt_default
     # Kein Port nach außen: der Zugang läuft ausschließlich über Caddy.

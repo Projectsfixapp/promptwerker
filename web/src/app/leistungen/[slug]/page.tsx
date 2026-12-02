@@ -5,6 +5,7 @@ import { topics } from "@/lib/topics";
 import { bottomCards } from "@/lib/bottomCards";
 import { serviceContent } from "@/lib/serviceContent";
 import { baseUrl } from "@/lib/legal";
+import { ogBild, twitterBild } from "@/lib/og";
 
 type PageMeta = {
   id: string;
@@ -57,12 +58,14 @@ export async function generateMetadata(props: {
     description: meta.short,
     alternates: { canonical: `/leistungen/${meta.id}` },
     openGraph: {
+      images: ogBild,
       title: `${meta.title} — promptwerker`,
       description: meta.short,
       url,
       type: "article",
     },
     twitter: {
+      images: twitterBild,
       card: "summary_large_image",
       title: `${meta.title} — promptwerker`,
       description: meta.short,

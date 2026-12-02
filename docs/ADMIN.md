@@ -27,12 +27,31 @@ direkt an den Kunden senden. Kursblätter (OnePager) werden automatisch angehän
 | `ADMIN_SECRET` | Signatur des Sitzungs-Cookies, mind. 32 Zeichen (`openssl rand -hex 32`) |
 | `ADMIN_DATA_DIR` | Ablage (`/data` im Container, Volume `./data/admin`) |
 | `SMTP_*` | Versand, wie Kontaktformular |
-| `BELEG_SMTP_USER`, `BELEG_SMTP_PASS` (+ optional `_HOST`, `_PORT`, `_FROM`) | Eigener Zugang für Angebote/Rechnungen. Kunden bekommen Belege nur von einer `@promptwerker.de`-Adresse; lautet der Absender auf eine andere Domain, sperrt der Admin den Versand. |
+| `STATISTIK_LOG_DIR` | Ordner mit Caddy-Zugriffsprotokollen (`/logs`), Quelle der Statistik |
+| `BELEG_SMTP_USER`, `BELEG_SMTP_PASS` (+ optional `_HOST`, `_PORT`, `_FROM`) | Eigener Zugang für Angebote/Rechnungen (Port 587: Hetzner sperrt 465 ausgehend; Einrichtung `/root/pw-beleg-smtp.sh` auf S1). Kunden bekommen Belege nur von einer `@promptwerker.de`-Adresse; lautet der Absender auf eine andere Domain, sperrt der Admin den Versand. |
 
 Ohne `ADMIN_PASSWORD`/`ADMIN_SECRET` ist der Admin-Bereich abgeschaltet.
 Host-Ordner vor dem ersten Start: `mkdir -p data/admin && chown 1001:1001 data/admin`.
 **Sicherung:** `data/admin/*.json` gehört in die Server-Sicherung (Kunden,
 Belege, Nummernkreis `zaehler.json`). Kundendaten nie ins Repo (öffentlich).
+
+## Statistik (/admin/statistik)
+
+Besucher, Seiten, Herkunft (Google, ChatGPT, LinkedIn, …), verweisende
+Websites, UTM-Kampagnen und Geräte für promptwerker.de **und**
+mit-frau-schmidt.de. Quelle sind die Zugriffsprotokolle von Caddy auf S1,
+kein Skript im Browser, keine Cookies, kein Einwilligungsbanner.
+
+- Caddy schreibt je Website `/data/access/<site>.log` (JSON, Rotation 50 MiB,
+  Löschung nach 7 Tagen, wie in der Datenschutzerklärung zugesagt).
+  Einschalten: `/root/caddy-statistik-an.sh` auf S1 (Sicherung, `caddy validate`,
+  Rücksicherung bei Fehler, unterbrechungsfreier Reload).
+- Der Container liest sie read-only unter `/logs` (`STATISTIK_LOG_DIR`) und
+  verdichtet sie beim Öffnen der Statistik nach `data/admin/statistik/*.jsonl`
+  (ohne IP; Besucher-Hash mit täglich gelöschtem Salz).
+- Suchbegriffe kennt nur Google: dafür die Search Console (Link auf der Seite).
+- Rückweg Caddy: `cat /opt/mitfrauschmidt/Caddyfile.bak-vor-logs-* > /opt/mitfrauschmidt/Caddyfile`, dann
+  `docker exec mitfrauschmidt-caddy-1 caddy reload --config /etc/caddy/Caddyfile`.
 
 ## Kursblätter und Vorlagen neu erzeugen
 

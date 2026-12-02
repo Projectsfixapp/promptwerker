@@ -61,6 +61,7 @@ export function Nav() {
     ["/admin", "Übersicht"],
     ["/admin/kunden", "Kunden"],
     ["/admin/belege/neu", "Neues Angebot"],
+    ["/admin/statistik", "Statistik"],
     ["/admin/einstellungen", "Einstellungen"],
   ];
   return (

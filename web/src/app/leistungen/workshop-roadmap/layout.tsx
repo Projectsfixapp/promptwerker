@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { baseUrl } from "@/lib/legal";
+import { ogBild } from "@/lib/og";
 
 /* Die Workshop-Seite ist eine Client-Komponente (Kontakt-Overlay mit
    State) und kann deshalb selbst kein `metadata` exportieren. Dieses
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   description: beschreibung,
   alternates: { canonical: "/leistungen/workshop-roadmap" },
   openGraph: {
+    images: ogBild,
     title: `${titel} — promptwerker`,
     description: beschreibung,
     url: `${baseUrl}/leistungen/workshop-roadmap`,

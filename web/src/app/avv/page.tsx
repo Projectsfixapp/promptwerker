@@ -7,13 +7,15 @@ import {
   unterauftragnehmerWebsite,
   type Unterauftragnehmer,
 } from "@/lib/legal";
+import { ogBild } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "Auftragsverarbeitung (AVV) — promptwerker",
+  title: "Auftragsverarbeitung (AVV)",
   description:
     "Auftragsverarbeitung nach Art. 28 DSGVO bei promptwerker: Rollenverteilung, technische und organisatorische Maßnahmen, Unterauftragnehmer und Verarbeitungsorte im Überblick.",
   alternates: { canonical: "/avv" },
   openGraph: {
+    images: ogBild,
     title: "Auftragsverarbeitung (AVV) — promptwerker",
     description:
       "Rollenverteilung, TOM, Unterauftragnehmer und Verarbeitungsorte nach Art. 28 DSGVO.",

@@ -113,6 +113,8 @@ export default function Footer() {
 
       <div className="relative z-10 mx-auto mt-12 max-w-6xl border-t border-[color:var(--color-paper-ink)]/10 pt-6 font-card-body text-xs text-[color:var(--color-paper-body)]">
         © {year} {anbieter.firma} — promptwerker. Alle Rechte vorbehalten.
+        {/* Dezenter Zugang zum Admin-Bereich (Angebote, Rechnungen, Kunden, Statistik). */}
+        <a href="/admin" rel="nofollow" className="ml-3 opacity-50 hover:opacity-100">Login</a>
       </div>
     </footer>
   );

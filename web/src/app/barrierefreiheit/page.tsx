@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import LegalPage, { LegalLink, LegalNote, LegalSection } from "@/components/LegalPage";
 import { anbieter, baseUrl } from "@/lib/legal";
+import { ogBild } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "Erklärung zur Barrierefreiheit — promptwerker",
+  title: "Erklärung zur Barrierefreiheit",
   description:
     "Erklärung zur Barrierefreiheit von promptwerker.de: angestrebte Konformität mit WCAG 2.2 Stufe AA, umgesetzte Maßnahmen, bekannte Einschränkungen und Kontakt für Rückmeldungen.",
   alternates: { canonical: "/barrierefreiheit" },
   openGraph: {
+    images: ogBild,
     title: "Erklärung zur Barrierefreiheit — promptwerker",
     description:
       "Konformitätsstand nach WCAG 2.2 AA, umgesetzte Maßnahmen und Rückmeldemöglichkeit.",

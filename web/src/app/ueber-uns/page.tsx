@@ -1,12 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { ogBild, twitterBild } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "Über uns — promptwerker",
+  title: "Über uns",
   description:
     "promptwerker baut KI-Systeme, die im Alltag von kleinen und mittelständischen Unternehmen wirklich laufen — keine Theorie, sondern fertige Systeme.",
   alternates: { canonical: "/ueber-uns" },
   openGraph: {
+    images: ogBild,
     title: "Über uns — promptwerker",
     description:
       "Wer hinter promptwerker steht und nach welchen Grundsätzen KI-Systeme für den Mittelstand gebaut werden.",
@@ -14,6 +16,7 @@ export const metadata: Metadata = {
     type: "profile",
   },
   twitter: {
+    images: twitterBild,
     card: "summary_large_image",
     title: "Über uns — promptwerker",
     description: "Wer hinter promptwerker steht und wie hier gearbeitet wird.",

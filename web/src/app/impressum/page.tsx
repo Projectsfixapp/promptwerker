@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import LegalPage, { LegalLink, LegalSection } from "@/components/LegalPage";
 import { anbieter, baseUrl } from "@/lib/legal";
+import { ogBild } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "Impressum — promptwerker",
+  title: "Impressum",
   description:
     "Anbieterkennzeichnung nach § 5 DDG für promptwerker.de: Dennis Beichert, better than e-commerce D. Beichert, Hünfelden — Kontakt, USt-IdNr. und Verantwortlicher.",
   alternates: { canonical: "/impressum" },
   openGraph: {
+    images: ogBild,
     title: "Impressum — promptwerker",
     description: "Anbieterkennzeichnung nach § 5 DDG für promptwerker.de.",
     url: `${baseUrl}/impressum`,

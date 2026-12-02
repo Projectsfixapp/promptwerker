@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import LegalPage, { LegalLink, LegalNote, LegalSection } from "@/components/LegalPage";
 import { anbieter, baseUrl } from "@/lib/legal";
+import { ogBild } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "KI-Transparenz — promptwerker",
+  title: "KI-Transparenz",
   description:
     "Transparenzangaben nach Art. 50 EU AI Act: welche KI-Systeme promptwerker auf dieser Website und in Kundenprojekten einsetzt, wer Anbieter und wer Betreiber ist.",
   alternates: { canonical: "/ki-transparenz" },
   openGraph: {
+    images: ogBild,
     title: "KI-Transparenz — promptwerker",
     description:
       "Kennzeichnung eingesetzter KI-Systeme, Rollenverteilung nach EU AI Act und menschliche Aufsicht.",

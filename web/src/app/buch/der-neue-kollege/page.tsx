@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import LegalPage, { LegalLink, LegalNote, LegalSection } from "@/components/LegalPage";
 import { baseUrl } from "@/lib/legal";
 import { zweitesBuch } from "@/lib/buch";
+import { ogBild } from "@/lib/og";
 
 /* Landingpage zum Buch „Der neue Kollege aus dem Valley“ (Dennis Beichert, 2026).
    Ziel des QR-Codes in der Buchmitte (nach Teil 2). Die Adresse ist gedruckt:
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   title: titel,
   description: beschreibung,
   alternates: { canonical: pfad },
-  openGraph: { title: titel, description: beschreibung, url: `${baseUrl}${pfad}`, type: "website" },
+  openGraph: { title: titel, description: beschreibung, url: `${baseUrl}${pfad}`, type: "website", images: ogBild },
 };
 
 export default function BuchKollegePage() {

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import LegalPage, { LegalLink, LegalNote, LegalSection } from "@/components/LegalPage";
 import { anbieter, baseUrl, hoster, mailanbieter, postfachanbieter } from "@/lib/legal";
+import { ogBild } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "Datenschutzerklärung — promptwerker",
+  title: "Datenschutzerklärung",
   description:
-    "Datenschutzerklärung nach Art. 13, 14 DSGVO für promptwerker.de: Hosting in Deutschland, Kontaktformular, Terminbuchung, keine Cookies, keine Analyse-Tools — und Ihre Rechte.",
+    "Datenschutzerklärung nach Art. 13, 14 DSGVO für promptwerker.de: Hosting in Deutschland, Kontaktformular, Terminbuchung, keine Cookies, kein Drittanbieter-Tracking — und Ihre Rechte.",
   alternates: { canonical: "/datenschutz" },
   openGraph: {
+    images: ogBild,
     title: "Datenschutzerklärung — promptwerker",
     description:
       "Wie promptwerker personenbezogene Daten verarbeitet: Hosting, Formulare, Terminbuchung, Rechtsgrundlagen und Betroffenenrechte.",
@@ -82,13 +84,26 @@ export default function DatenschutzPage() {
           findet nicht statt. Mit dem Hosting-Anbieter besteht ein Vertrag zur
           Auftragsverarbeitung nach Art. 28 DSGVO; die Verarbeitung findet in {hoster.ort} statt.
         </p>
+        <p>
+          Aus diesen Logfiles erstellen wir außerdem eine eigene Besucherstatistik (welche Seiten
+          aufgerufen werden, von welcher Website oder Suchmaschine Besucher kommen, Gerätetyp).
+          Dafür wird die IP-Adresse zusammen mit der Browserkennung und einem täglich wechselnden
+          Zufallswert zu einer gekürzten Prüfsumme umgerechnet, die nur das Zählen eindeutiger
+          Besucher pro Tag erlaubt; der Zufallswert wird nach spätestens zwei Tagen gelöscht, danach
+          lässt sich die Prüfsumme keiner Person mehr zuordnen. Gespeichert bleiben nur diese
+          zusammengefassten Daten ohne IP-Adresse. Es werden dafür keine Cookies gesetzt und keine
+          Skripte im Browser ausgeführt, und es werden keine Daten an Dritte übermittelt.
+          Rechtsgrundlage ist unser berechtigtes Interesse an der Verbesserung unseres Angebots
+          (Art. 6 Abs. 1 lit. f DSGVO).
+        </p>
       </LegalSection>
 
       <LegalSection titel="3. Cookies, Analyse und Werbung">
         <p>
           Diese Website setzt <strong className="text-ink">keine Cookies</strong> zu Analyse-
-          oder Marketingzwecken, <strong className="text-ink">kein Analysewerkzeug</strong> (etwa
-          Google Analytics) und <strong className="text-ink">kein Werbe-Tracking</strong> (etwa
+          oder Marketingzwecken, <strong className="text-ink">kein Analysewerkzeug</strong> von
+          Drittanbietern (etwa Google Analytics; zur eigenen Statistik aus den Server-Logfiles siehe
+          Abschnitt 2) und <strong className="text-ink">kein Werbe-Tracking</strong> (etwa
           Meta-Pixel oder Google Ads Conversion-Tracking) ein. Es wird deshalb auch kein
           Einwilligungsbanner angezeigt — es gibt nichts einzuwilligen.
         </p>
