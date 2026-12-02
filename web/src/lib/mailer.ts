@@ -125,3 +125,29 @@ export async function sendeKontaktAnfrage(anfrage: KontaktAnfrage): Promise<void
 </div>`,
   });
 }
+
+/* Versand von Angeboten und Rechnungen aus dem Admin-Bereich.
+   Kopie (BCC) geht an die in den Einstellungen hinterlegte Adresse bzw.
+   KONTAKT_EMPFAENGER, damit jeder Versand im eigenen Postfach belegt ist. */
+export type BelegMail = {
+  an: string;
+  betreff: string;
+  text: string;
+  bcc?: string;
+  anhaenge: { dateiname: string; inhalt: Buffer }[];
+};
+
+export async function sendeBelegMail(mail: BelegMail): Promise<string> {
+  const mailer = getTransporter();
+  const absender = process.env.SMTP_FROM ?? process.env.SMTP_USER ?? anbieter.email;
+  const info = await mailer.sendMail({
+    from: `"${anbieter.person} · promptwerker" <${absender}>`,
+    replyTo: anbieter.email,
+    to: einzeilig(mail.an),
+    bcc: mail.bcc ? einzeilig(mail.bcc) : process.env.KONTAKT_EMPFAENGER || undefined,
+    subject: einzeilig(mail.betreff),
+    text: mail.text,
+    attachments: mail.anhaenge.map((a) => ({ filename: a.dateiname, content: a.inhalt, contentType: "application/pdf" })),
+  });
+  return String(info.messageId ?? "");
+}

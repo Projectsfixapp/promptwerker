@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
      node_modules auskommt. `public/` und `.next/static` kopiert Next dabei
      bewusst nicht mit — das übernimmt das Dockerfile. */
   output: "standalone",
+  /* react-pdf (Angebote/Rechnungen im Admin) braucht das normale
+     React-Paket, nicht den Server-Components-Build: deshalb extern. */
+  serverExternalPackages: ["@react-pdf/renderer"],
+  /* Schriften, Logos und Kursblätter liest der Admin-Bereich zur Laufzeit
+     von der Platte; sie müssen in die Standalone-Ausgabe. */
+  outputFileTracingIncludes: {
+    "/admin/**": ["./assets/**/*", "./public/fonts/**/*"],
+  },
 };
 
 export default nextConfig;

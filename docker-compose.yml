@@ -29,6 +29,15 @@ services:
       GOOGLE_CALENDAR_CLIENT_SECRET: ${GOOGLE_CALENDAR_CLIENT_SECRET:-}
       GOOGLE_CALENDAR_REFRESH_TOKEN: ${GOOGLE_CALENDAR_REFRESH_TOKEN:-}
       GOOGLE_CALENDAR_ID: ${GOOGLE_CALENDAR_ID:-}
+      # Admin-Bereich (/admin): Angebote und Rechnungen. Ohne Passwort und
+      # Secret (mind. 32 Zeichen) ist /admin abgeschaltet. Siehe docs/ADMIN.md.
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_SECRET: ${ADMIN_SECRET:-}
+      ADMIN_DATA_DIR: /data
+    # Kunden, Belege, Nummernkreis. Host-Ordner muss UID 1001 gehören
+    # (chown 1001:1001), sonst kann der Container nicht schreiben.
+    volumes:
+      - ./data/admin:/data
     networks:
       - mitfrauschmidt_default
     # Kein Port nach außen: der Zugang läuft ausschließlich über Caddy.

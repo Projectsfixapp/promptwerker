@@ -26,7 +26,7 @@ const KI_CRAWLER = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ["/api/", "/plasmic-host", "/portal/"];
+  const disallow = ["/api/", "/plasmic-host", "/portal/", "/admin/"];
 
   return {
     rules: [

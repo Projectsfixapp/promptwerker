@@ -1,0 +1,266 @@
+[
+ {
+  "id": "K01",
+  "nr": 1,
+  "titel": "KI-Grundlagen von null für ein Team",
+  "kurztitel": "KI-Grundlagen für Teams",
+  "leitfrage": "Wie nutzen wir KI sicher und prüfbar im Büroalltag?",
+  "teaser": "Teams ohne Vorkenntnisse lernen, was ein Sprachmodell kann und was nicht, wie Daten sicher behandelt werden und wie Ergebnisse geprüft werden. Am Abend gibt es feste Anwendungsregeln und eine Prüfroutine für den Arbeitsalltag.",
+  "fuer_wen": "Teams aus allen Fachbereichen und AI Champions; Führung empfohlen",
+  "inhalte": [
+   "Fähigkeitsgrenzen und typische Fehlerarten von Sprachmodellen erkennen",
+   "Daten klassifizieren, Werkzeug wählen, unzulässige Anfragen erkennen",
+   "Prompts formulieren, verbessern und Ergebnisse mit fester Routine prüfen",
+   "Eigene Aufgabe als Use-Case-Karte mit Prompt-Karte und Messplan erfassen"
+  ],
+  "ergebnisse": [
+   "Sichere Anwendungsregeln in Kundenfassung",
+   "Anonymisierte Use-Case-Karten-Liste",
+   "Prompt-Karten mit Prüfschritten und Messplan für drei Erprobungen"
+  ],
+  "baut_auf": "Einstieg, keine Vorkenntnisse",
+  "fuehrt_zu": "Regeln und Use-Case-Liste sind die Grundlage für die Priorisierung in K02."
+ },
+ {
+  "id": "K02",
+  "nr": 2,
+  "titel": "KI-Grundlagen für Abteilungsleiter",
+  "kurztitel": "KI für Abteilungsleiter",
+  "leitfrage": "Wie führen wir KI verantwortbar ein und messen den Wert?",
+  "teaser": "Abteilungsleitung und Sponsor bewerten Use Cases, rechnen die Zeitersparnis netto nach Prüfaufwand und legen vorläufige Freigaberegeln fest. Am Abend stehen Sponsor, Verantwortliche, ein bewerteter Backlog und eine Pilot-Charter als Entwurf.",
+  "fuer_wen": "Abteilungsleitung, Sponsor, Prozessverantwortliche, AI Champions, Datenschutz/HR; IT empfohlen",
+  "inhalte": [
+   "Use Cases nach Wert, Aufwand, Risiko und Reife bewerten und priorisieren",
+   "Netto-Zeitersparnis und Kosten in Basis- und pessimistischer Variante rechnen",
+   "Fälle mit Personenbezug erkennen, Datenschutz und Mitbestimmung beteiligen",
+   "Vorläufige Freigaberegeln, Pilot-Charter und Gespräch mit Skeptikern üben"
+  ],
+  "ergebnisse": [
+   "Sponsor- und Verantwortlichenliste",
+   "Priorisierter Backlog mit Nicht-KI-Alternativen",
+   "Pilot-Charter mit Zielgrößen, Stop-Kriterien und Messhypothesen"
+  ],
+  "baut_auf": "K01: Sicherheitsregeln und Use-Case-Liste des Teams (ohne K01 per Einstufung)",
+  "fuehrt_zu": "Backlog, Charter und vorläufige Regeln gehen in K03 ein und werden in K04 verbindlich gemacht."
+ },
+ {
+  "id": "K03",
+  "nr": 3,
+  "titel": "Unternehmens-Knowledge, RAG und Graphen",
+  "kurztitel": "Wissen, RAG und Graphen",
+  "leitfrage": "Wie wird Firmenwissen für KI verlässlich abrufbar?",
+  "teaser": "Das Team inventarisiert Unternehmenswissen und macht es in einem Prototyp mit synthetischen Daten per Suche und Wissensgraph abfragbar. Die Qualität wird an einem Testsatz mit Negativfällen gemessen. Ein Tagesprototyp ist keine Produktionslösung.",
+  "fuer_wen": "IT/Data, AI Champions, Prozessverantwortliche, Führung; Datenschutz empfohlen",
+  "inhalte": [
+   "Kontextfenster, Memory, Fine-Tuning und Retrieval unterscheiden",
+   "Quellen inventarisieren, veraltete und widersprüchliche Dokumente markieren",
+   "Suche mit Filtern und Graph auf denselben Fragen vergleichen und messen",
+   "Zugriffs- und Sicherheitsfälle testen, Wissenspflege und Zielbild entwerfen"
+  ],
+  "ergebnisse": [
+   "Wissensinventar mit Owner, Datenklasse und Gültigkeit",
+   "Evaluationsset mit Negativfällen und Retrieval-Messbericht",
+   "Entwurf der Sollarchitektur samt Wissenspflegeplan"
+  ],
+  "baut_auf": "K02: Backlog, Charter, Verantwortliche und vorläufige Freigaberegeln",
+  "fuehrt_zu": "Inventar und Sollarchitektur sind Arbeitsgrundlage für Betriebs- und Zugriffsmodell in K04."
+ },
+ {
+  "id": "K04",
+  "nr": 4,
+  "titel": "KI-Infrastruktur, Souveränität und Governance",
+  "kurztitel": "Infrastruktur und Governance",
+  "leitfrage": "Was braucht verantwortbare KI-Nutzung bei uns?",
+  "teaser": "Führung, IT, Datenschutz und AI Champions entscheiden über Betriebs- und Zugriffsmodell, führen ein Risikoregister und üben einen Sicherheitsvorfall. Am Abend steht eine Pilotfreigabe-Entscheidung, getroffen von den Rollen des Unternehmens. Keine Rechtsberatung.",
+  "fuer_wen": "Führung mit Entscheidungsbefugnis, IT/Security, Datenschutz, AI Champions; Prozessverantwortliche empfohlen",
+  "inhalte": [
+   "Datenfluss einer Anfrage inklusive Logs, Backups und Subprozessoren zeichnen",
+   "Betriebsszenarien nach Kosten, Datenschutzfragen und Exit-Strategie vergleichen",
+   "Risiko- und Datenregister, Zugriffsmodell mit Standard \"verboten\" aufbauen",
+   "Freigabeprozess durchlaufen, Sicherheitsvorfall als Tabletop üben"
+  ],
+  "ergebnisse": [
+   "Mindest-Governance mit Risiko- und Datenregister und Zugriffsmodell",
+   "Freigabeprozess für Werkzeuge und Use Cases",
+   "Pilotentscheid je Pilot: frei, nur Sandbox oder gestoppt"
+  ],
+  "baut_auf": "K03: Wissensinventar und Sollarchitektur; K02: vorläufige Freigaberegeln",
+  "fuehrt_zu": "Erst die Pilotfreigabe öffnet K05 bis K10 den Zugriff auf Unternehmensdaten, gesondert genehmigt."
+ },
+ {
+  "id": "K05",
+  "nr": 5,
+  "titel": "Advanced Prompt Engineering und Context Engineering",
+  "kurztitel": "Prompt & Context Engineering",
+  "leitfrage": "Wie werden aus guten Prompts geprüfte Vorlagen?",
+  "teaser": "Einzelne gute Prompts werden zu versionierten Vorlagen mit Qualitätsrubrik, Testset und Regressionstest. Das Team lernt, Aufgaben zu zerlegen, Kontext gezielt zu wählen und Änderungen vor der Freigabe zu testen.",
+  "fuer_wen": "AI Champions, Teammitglieder, Prozessverantwortliche; IT und Führung optional",
+  "inhalte": [
+   "Aufgaben in prüfbare Teilschritte zerlegen, Anti-Muster in Prompts erkennen",
+   "Vorlagen mit getrennter Anweisung und Daten, Beispielen, Ausgabeschema bauen",
+   "Testsets mit normalen und adversarialen Fällen, Rubrik, Regressionstests",
+   "Peer-Review und Bibliothek mit Version, Owner und Freigabestatus führen"
+  ],
+  "ergebnisse": [
+   "Versionierte Prompt-Bibliothek mit Metadaten",
+   "Qualitätsrubrik und Testsets",
+   "Regressionstest- und Peer-Review-Protokoll"
+  ],
+  "baut_auf": "K04: Mindest-Governance und Pilotfreigabe (ohne Freigabe nur mit Übungsdaten)",
+  "fuehrt_zu": "Die getesteten Vorlagen und die Rubrik übernimmt K06 für den Assistenten."
+ },
+ {
+  "id": "K06",
+  "nr": 6,
+  "titel": "KI-Assistenten für Mitarbeiter und Abteilungen",
+  "kurztitel": "KI-Assistenten",
+  "leitfrage": "Wie wird aus Wissen und Vorlagen ein nutzbarer Assistent?",
+  "teaser": "Ein klar abgegrenzter Assistent, den Nutzer selbst anstoßen, wird spezifiziert, mit Sandbox-Wissen konfiguriert und gegen fünf Szenarioklassen getestet. Am Abend gibt es Abnahmekriterien, Pflegeregeln und einen benannten Pilotowner.",
+  "fuer_wen": "AI Champions, Prozessverantwortliche, Teammitglieder, IT; Führung empfohlen",
+  "inhalte": [
+   "Chat, Assistent, Workflow und Agent nach Kriterien unterscheiden",
+   "Assistent spezifizieren: Zweck, Nicht-Aufgaben, Quellen, Eskalation, Rechte",
+   "Konfiguration mit Sandbox-Wissen, Zugriffsfilter und Quellenangabe",
+   "Test mit fünf Szenarioklassen, Abnahme und Übernahme durch Dritte"
+  ],
+  "ergebnisse": [
+   "Assistentenspezifikation (Assistentenvertrag)",
+   "Abnahmetest-Suite mit Protokoll",
+   "Eskalations- und Pflegeregeln, Pilotplan mit Pilotowner"
+  ],
+  "baut_auf": "K05: Prompt-Bibliothek und Rubrik; K03: Wissensbasis; K04: Pilotfreigabe",
+  "fuehrt_zu": "Spezifikation und Pilotplan sind Basis für K07 (Agenten) und K08 (Prozesse)."
+ },
+ {
+  "id": "K07",
+  "nr": 7,
+  "titel": "KI-Agenten als kontrollierte digitale Mitarbeiter",
+  "kurztitel": "KI-Agenten",
+  "leitfrage": "Wie halten wir einen KI-Agenten sicher unter Kontrolle?",
+  "teaser": "Ein begrenzter Agent bearbeitet in der Sandbox eine Triage-Aufgabe und erzeugt ausschließlich Entwürfe. Er wird mit Negativtests geprüft und mit Rechtekonzept, Limits und Schattenbetriebsplan übergeben. Der Agent ist ein Werkzeug, keine verantwortliche Person.",
+  "fuer_wen": "AI Champions, IT, Prozessverantwortliche, Führung; Datenschutz empfohlen",
+  "inhalte": [
+   "Entscheiden: Regelwerk, Workflow, Assistent, Agent oder nicht automatisieren",
+   "Aufgabenvertrag und Tool-Rechte nach Least Privilege mit Freigabestufen",
+   "Sandbox-Agent konfigurieren, vier Fehlerfälle provozieren und auswerten",
+   "Limits und Not-Aus festlegen, Schattenbetrieb mit Vergleich planen"
+  ],
+  "ergebnisse": [
+   "Agenten-Aufgabenvertrag",
+   "Tool- und Rechtekonzept mit Freigabematrix",
+   "Testprotokoll mit Negativtests, Abbruchregeln und Schattenbetriebsplan"
+  ],
+  "baut_auf": "K06: Assistentenspezifikation und Abnahmetests; K04: Pilotfreigabe",
+  "fuehrt_zu": "Aufgabenvertrag und Rechtekonzept fließen in die Prozessspezifikation (K08) und den Workflow (K09) ein."
+ },
+ {
+  "id": "K08",
+  "nr": 8,
+  "titel": "Prozesse analysieren, neu gestalten und priorisieren",
+  "kurztitel": "Prozesse neu gestalten",
+  "leitfrage": "Welche Prozessschritte sollen KI, Regel oder Mensch tun?",
+  "teaser": "Ein Prozess wird als Ist und Soll modelliert, gemessen und auf Engpässe untersucht. Je Schritt wird entschieden: vereinfachen, Regel, KI-assistiert, agentisch oder manuell. Am Abend steht eine Umsetzungsspezifikation als Vorlage für K09.",
+  "fuer_wen": "Prozessverantwortliche, Führung, AI Champions, IT; Datenschutz und Team empfohlen",
+  "inhalte": [
+   "Ist-Prozess mit Rollen, Systemen, Ausnahmen und Übergaben modellieren",
+   "Durchlaufzeit, Wartezeit und First-Time-Right aus Beispieldaten berechnen",
+   "Engpässe analysieren, je Schritt zwischen fünf Optionen entscheiden",
+   "Sollprozess mit Kontrollpunkten und Umsetzungsspezifikation schreiben"
+  ],
+  "ergebnisse": [
+   "Ist- und Sollprozess mit menschlichen Kontrollpunkten",
+   "Baseline- und Messplan",
+   "Umsetzungsspezifikation mit Freigabe der Prozessowner"
+  ],
+  "baut_auf": "K02: Backlog und Messhypothesen; K07: Agentenvertrag und Schattenbetriebsplan",
+  "fuehrt_zu": "Spezifikation und Prozessowner-Freigabe sind die Vorlage für den Workflow in K09."
+ },
+ {
+  "id": "K09",
+  "nr": 9,
+  "titel": "Workflow-Automatisierung und Systemintegration",
+  "kurztitel": "Workflow-Automatisierung",
+  "leitfrage": "Wie automatisieren wir einen Prozess mit Kontrolle?",
+  "teaser": "Der freigegebene Sollprozess wird in der Sandbox als reproduzierbarer Workflow mit Mock-Integration umgesetzt. Getestet werden Auditlog, menschliche Freigabe, Fehlerpfade, Freigabesperre und Rollback. Am Ende steht die Übergabe an einen Betriebsowner.",
+  "fuer_wen": "IT, AI Champions, Prozessverantwortliche; Führung und Datenschutz optional",
+  "inhalte": [
+   "Spezifikation in Workflowgraph und Mock-Integration übersetzen",
+   "KI-Komponente mit Ausgabevalidierung und menschlicher Freigabe einbauen",
+   "Sechs Fehlerfälle testen, darunter Dublette, Timeout und fehlende Rechte",
+   "Auditlog, Versionierung und Freigabesperre einrichten, Rollback üben"
+  ],
+  "ergebnisse": [
+   "Workflow-Export oder Code mit README",
+   "Fehlerpfad-Testprotokoll und Auditlog-Beispiel",
+   "Rollback-Runbook mit benanntem Betriebsowner"
+  ],
+  "baut_auf": "K08: freigegebene Umsetzungsspezifikation; K07: Rechte- und Abbruchregeln",
+  "fuehrt_zu": "Der Workflow dient in K10 als Vergleichsbasis für Multi-Agenten-Ansätze."
+ },
+ {
+  "id": "K10",
+  "nr": 10,
+  "titel": "Multi-Agenten-Systeme und Orchestrierung",
+  "kurztitel": "Multi-Agenten-Systeme",
+  "leitfrage": "Braucht unser Fall mehrere Agenten oder reicht ein Workflow?",
+  "teaser": "Ein Servicefall wird als einzelner Workflow und als begrenzte Multi-Agenten-Kette fair verglichen. Das Ergebnis ist eine Architekturentscheidung, die auch gegen Multi-Agenten ausfallen darf. Multi-Agenten ist keine Pflichtarchitektur.",
+  "fuer_wen": "IT, AI Champions, Prozessverantwortliche; Führung und Datenschutz optional",
+  "inhalte": [
+   "Orchestrierungsmuster einem Fall zuordnen",
+   "Handoff- und Zustandsverträge definieren, ungültigen Handoff testen",
+   "Fairer Vergleich: gleiche Daten, mindestens drei Läufe, Qualität, Kosten, Zeit",
+   "Worker-Ausfall provozieren, Sicherheits- und Kostenlimits festlegen"
+  ],
+  "ergebnisse": [
+   "Vergleichsversuchsprotokoll Single versus Multi",
+   "Architekturentscheidung, auch gegen Multi-Agenten",
+   "Pilotportfolio mit Limits und offenen Risiken"
+  ],
+  "baut_auf": "K09: Single-Workflow-Baseline; K07: Agenten-Aufgabenvertrag",
+  "fuehrt_zu": "Das Pilotportfolio mit offenen Risiken wird in K11 bewertet: skalieren, ändern oder stoppen."
+ },
+ {
+  "id": "K11",
+  "nr": 11,
+  "titel": "AI-First-Organisation, Adoption und Skalierung",
+  "kurztitel": "AI-First-Organisation",
+  "leitfrage": "Wie wird aus Piloten eine verantwortbare Arbeitsweise?",
+  "teaser": "Das Pilotportfolio wird nach Messwerten bewertet, Rollen, Rollout und Lernprogramm werden geplant, KPIs definiert. Eine Managementsimulation bereitet die Entscheidung über Ausweitung oder Stopp vor. Der Tag legt die Basis für das Audit in K12.",
+  "fuer_wen": "Führung, HR/Datenschutz, AI Champions, Prozessverantwortliche; IT empfohlen",
+  "inhalte": [
+   "Pilotportfolio bewerten: skalieren, ändern oder stoppen",
+   "Operating Model und RACI für Assistent, Agent und Workflow festlegen",
+   "Rollout- und Change-Plan mit Mitbestimmung, Datenschutz, Barrierefreiheit",
+   "Lernprogramm und KPIs mit Baseline erarbeiten, Evidenzpaket vorbereiten"
+  ],
+  "ergebnisse": [
+   "AI Operating Model und RACI",
+   "Rollout- und Change-Plan, fortlaufendes Lernprogramm",
+   "KPI-Definitionen und Index des Audit-Evidenzpakets"
+  ],
+  "baut_auf": "K10: Pilotportfolio; Ergebnisse aus K01 bis K09 als Nachweise",
+  "fuehrt_zu": "Das Evidenzpaket mit datierten Nachweisen ist der Eingang des Audits in K12."
+ },
+ {
+  "id": "K12",
+  "nr": 12,
+  "titel": "AI-First Readiness Audit und nächste Entwicklungsstufe",
+  "kurztitel": "Readiness Audit",
+  "leitfrage": "Wo steht das Unternehmen auf dem Weg zu AI First?",
+  "teaser": "Ein dokumentiertes Audit prüft mit vorab festgelegten Kriterien, was erreicht ist. Es endet mit einem Status (bestanden, teilweise erreicht oder nicht bestanden), einer Managemententscheidung und einem 90-Tage-Plan. Das Unternehmen darf durchfallen.",
+  "fuer_wen": "Führung, IT, Datenschutz, AI Champions, Prozessverantwortliche; Team als Stichprobe",
+  "inhalte": [
+   "Nachweise je Kriterium zuordnen, fehlende als \"fehlt\" markieren",
+   "Kompetenz per Parallelaufgabe mit der K01-Baseline vergleichen",
+   "Negativtests und Berechtigungsprüfung stichprobenartig kontrollieren",
+   "Bruttoersparnis auf Netto korrigieren, Abweichungsregister führen"
+  ],
+  "ergebnisse": [
+   "Audit-Ergebnisbericht mit Kriterien- und Evidenzmatrix",
+   "Abweichungs- und Nacharbeitsregister",
+   "Managemententscheidung zum Status und 90-Tage-Plan"
+  ],
+  "baut_auf": "K11: Audit-Evidenzpaket; K04: Pilotfreigabe",
+  "fuehrt_zu": "Der 90-Tage-Plan ist ein Ergebnis des Audits, kein dreizehnter Schulungstag."
+ }
+]

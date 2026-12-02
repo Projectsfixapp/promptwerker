@@ -13,3 +13,6 @@ wp-content/uploads/
 docs/speaker/research/
 docs/speaker/qa/
 docs/speaker/CONTENT_NEEDED.md
+
+# Admin-Bereich: Kundendaten auf dem Server (Docker-Volume), nie ins Repo
+/data/
