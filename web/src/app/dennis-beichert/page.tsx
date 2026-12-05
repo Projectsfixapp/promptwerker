@@ -22,8 +22,9 @@ const archivoBlack = Archivo_Black({
   display: "swap",
 });
 
-const titel =
-  "Dennis Beichert — KI-Experte für Unternehmenstransformation, souveräne KI-Infrastruktur und agentische KI Mitarbeiter, Unternehmer, Speaker und Sachbuchautor.";
+// <title> kurz für Suchergebnisse (~55 Zeichen, Name + Rolle vorn). Die volle
+// Masterpositionierung steht unverändert im Person-Schema (jobTitle) und im Hero.
+const titel = "Dennis Beichert: KI-Speaker, Unternehmer & Sachbuchautor";
 const beschreibung =
   "Keynotes zu KI-Agenten, KI im Mittelstand und E-Commerce mit KI: Dennis Beichert, Unternehmer und Gründer von promptwerker, zeigt auf der Bühne, was in echten Projekten funktioniert und was nicht.";
 const url = `${baseUrl}${speakerPfad}`;
@@ -62,6 +63,7 @@ const strukturierteDaten = {
       image: `${baseUrl}${buehnenBild}`,
       jobTitle: "KI-Experte für Unternehmenstransformation, souveräne KI-Infrastruktur und agentische KI Mitarbeiter, Unternehmer, Speaker und Sachbuchautor.",
       worksFor: { "@id": `${baseUrl}/#organisation` },
+      sameAs: ["https://www.linkedin.com/in/dennis-beichert"],
       knowsAbout: ["KI-Agenten", "Prozessautomatisierung", "E-Commerce", "Retrieval Augmented Generation", "Wissensgraphen", "KI-Telefonassistenz", "Datenschutz bei KI"],
     },
     {
@@ -74,6 +76,7 @@ const strukturierteDaten = {
       numberOfPages: buch.seiten,
       inLanguage: "de-DE",
       image: `${baseUrl}${buch.cover}`,
+      sameAs: [buch.shopUrl, buch.amazonUrl, buch.thaliaUrl].filter(Boolean),
       author: { "@id": `${url}#person` },
     },
     {
@@ -86,6 +89,7 @@ const strukturierteDaten = {
       numberOfPages: zweitesBuch.seiten,
       inLanguage: "de-DE",
       url: `${baseUrl}${zweitesBuch.landingpage}`,
+      sameAs: [zweitesBuch.shopUrl, zweitesBuch.amazonUrl, zweitesBuch.thaliaUrl].filter(Boolean),
       author: { "@id": `${url}#person` },
     },
     {

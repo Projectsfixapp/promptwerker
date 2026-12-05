@@ -102,7 +102,8 @@ const strukturierteDaten = {
       url: baseUrl,
       description:
         "KI-Systeme für den Mittelstand: Voice-Agenten, Workflow-Automatisierung, Lead- und Sales-Autopilot, CRM-Anbindung sowie Beratung zu DSGVO und EU AI Act.",
-      founder: { "@type": "Person", name: anbieter.person },
+      founder: { "@type": "Person", name: anbieter.person, sameAs: ["https://www.linkedin.com/in/dennis-beichert"] },
+      sameAs: ["https://www.linkedin.com/company/promptwerker"],
       vatID: anbieter.ustId,
       email: anbieter.email,
       telephone: anbieter.telefonHref,
