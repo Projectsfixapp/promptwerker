@@ -29,6 +29,14 @@ Einzelunternehmen von Dennis Beichert (better than e-commerce D. Beichert), Sitz
 - [Dennis Beichert als Speaker](https://promptwerker.de/dennis-beichert): Keynotes des Gründers zu KI-Agenten, KI im Mittelstand, E-Commerce mit KI und Datenhoheit; Unternehmer und KI-Praktiker ohne Informatikstudium, mit Praxisbeispielen und ehrlichem Projektstatus. Buchungsanfrage direkt auf der Seite.
 - [Rezensionsexemplare](https://promptwerker.de/buch/rezensionsexemplare): Kostenlose Rezensionsexemplare der Sachbücher „Dein Chaos hat jetzt KI.“ (BoD) und „Der neue Kollege aus dem Valley“ (epubli) für Blogs, Redaktionen und Podcasts, über den Verlag oder direkt beim Autor.
 
+## Bücher
+
+Dennis Beichert hat zwei Sachbücher geschrieben, beide mit Unterstützung von KI-Agenten erarbeitet:
+
+- [Bücher von Dennis Beichert](https://promptwerker.de/buch): Übersicht beider Bücher mit Bezugsquellen und Autorenseiten.
+- „Dein Chaos hat jetzt KI. Wie du KI im Unternehmen sinnvoll einsetzt.“ (BoD – Books on Demand, 2026, 124 Seiten, ISBN 978-3-6967-5876-9): für Inhaber, Führungskräfte und Teams in kleinen und mittleren Unternehmen. Aufgabe wählen statt Werkzeuge sammeln, Wissen verlässlich machen, Datenschutz und AI Act einordnen, ehrlich rechnen, Team mitnehmen. Mit 90-Tage-Plan und 12 Arbeitsblättern.
+- „Der neue Kollege aus dem Valley. Ist dein Job noch sicher?“ (epubli, 2026, 312 Seiten, ISBN 978-3-565-89271-6): für Angestellte. Was KI-Agenten können und wo sie scheitern, was Studien über Jobverluste belegen, welche Fähigkeiten zählen, welche Rechte und Förderungen es gibt. [Aktuelles zum Buch](https://promptwerker.de/buch/der-neue-kollege).
+
 ## Rechtliches und Transparenz
 
 - [Impressum](https://promptwerker.de/impressum): Anbieterkennzeichnung nach § 5 DDG.

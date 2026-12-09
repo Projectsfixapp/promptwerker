@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Live-Demo zur Leistung 3D-Scroll-Websites — eigene Route außerhalb
     // von /leistungen, deshalb hier von Hand.
     { url: `${baseUrl}/demo/3d-scroll`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/buch`, changeFrequency: "monthly", priority: 0.7 },
     // Ziel des QR-Codes im Buch „Der neue Kollege aus dem Valley“ — gedruckte Adresse, nie umbenennen.
     { url: `${baseUrl}/buch/der-neue-kollege`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/buch/rezensionsexemplare`, changeFrequency: "monthly", priority: 0.5 },

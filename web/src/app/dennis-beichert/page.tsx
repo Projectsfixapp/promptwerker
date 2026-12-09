@@ -6,7 +6,7 @@ import TypewriterHeading from "@/components/TypewriterHeading";
 import SpeakerAnfrage from "@/components/speaker/SpeakerAnfrage";
 import { Auftritt, BewegungsRahmen, KreisReveal, SeitenEintritt } from "@/components/speaker/Bewegung";
 import { anbieter, baseUrl } from "@/lib/legal";
-import { buch, zweitesBuch } from "@/lib/buch";
+import { autorProfile, buch, buchProfile, zweitesBuch } from "@/lib/buch";
 import { ablauf, buehnenBild, logbuch, projekte, publikumsnutzen, speakerFaq, speakerPfad, talks, workshopBild } from "@/lib/speaker";
 
 /* Speaker-Seite Dennis Beichert — eigene Bühne innerhalb von promptwerker.de.
@@ -63,7 +63,7 @@ const strukturierteDaten = {
       image: `${baseUrl}${buehnenBild}`,
       jobTitle: "KI-Experte für Unternehmenstransformation, souveräne KI-Infrastruktur und agentische KI Mitarbeiter, Unternehmer, Speaker und Sachbuchautor.",
       worksFor: { "@id": `${baseUrl}/#organisation` },
-      sameAs: ["https://www.linkedin.com/in/dennis-beichert"],
+      sameAs: ["https://www.linkedin.com/in/dennis-beichert", autorProfile.amazon, autorProfile.goodreads, autorProfile.openLibrary],
       knowsAbout: ["KI-Agenten", "Prozessautomatisierung", "E-Commerce", "Retrieval Augmented Generation", "Wissensgraphen", "KI-Telefonassistenz", "Datenschutz bei KI"],
     },
     {
@@ -76,7 +76,7 @@ const strukturierteDaten = {
       numberOfPages: buch.seiten,
       inLanguage: "de-DE",
       image: `${baseUrl}${buch.cover}`,
-      sameAs: [buch.shopUrl, buch.amazonUrl, buch.thaliaUrl].filter(Boolean),
+      sameAs: [buch.shopUrl, buch.amazonUrl, buch.thaliaUrl, buchProfile.chaos.openLibrary, buchProfile.chaos.googleBooks].filter(Boolean),
       author: { "@id": `${url}#person` },
     },
     {
@@ -89,7 +89,7 @@ const strukturierteDaten = {
       numberOfPages: zweitesBuch.seiten,
       inLanguage: "de-DE",
       url: `${baseUrl}${zweitesBuch.landingpage}`,
-      sameAs: [zweitesBuch.shopUrl, zweitesBuch.amazonUrl, zweitesBuch.thaliaUrl].filter(Boolean),
+      sameAs: [zweitesBuch.shopUrl, zweitesBuch.amazonUrl, zweitesBuch.thaliaUrl, buchProfile.valley.openLibrary].filter(Boolean),
       author: { "@id": `${url}#person` },
     },
     {

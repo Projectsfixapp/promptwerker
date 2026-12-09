@@ -51,4 +51,33 @@ export const zweitesBuch = {
   amazonUrl: "https://www.amazon.de/dp/3565892714",
   thaliaUrl: "https://www.thalia.de/shop/home/artikeldetails/A1082805166",
   landingpage: "/buch/der-neue-kollege",
+  /* Frontcover aus dem E-Book-Cover (fachbuch-ops/ebook/ausgabe), 600 px breit. */
+  cover: "/buch/der-neue-kollege-aus-dem-valley-cover.webp",
+  coverBreite: 600,
+  coverHoehe: 912,
+  coverAlt:
+    "Buchcover „Der neue Kollege aus dem Valley. Ist dein Job noch sicher?“ von Dennis Beichert: roter Umschlag mit weißer Schrift, darauf eine Kaffeetasse mit der Aufschrift California",
+  kurztext:
+    "Für Menschen, die angestellt arbeiten: was KI-Agenten heute können und wo sie scheitern, was Studien über Jobverluste tatsächlich belegen, welche Fähigkeiten zählen und welche Rechte und Förderungen es gibt.",
+  bonus: "Mit Selbsttest, Arbeitsbuch und 90-Tage-Plan",
+} as const;
+
+/* Einträge zu Autor und Büchern auf Buchplattformen (für sameAs und /buch).
+   Geprüft 09.12.2026: Open Library 200, Amazon-Autorenseite auf der
+   Chaos-Produktseite verlinkt; Goodreads am 06.12. angelegt (Abruf per
+   Skript liefert dort nur eine Bot-Seite). Google Books führt nur „Chaos“. */
+export const autorProfile = {
+  amazon: "https://www.amazon.de/stores/author/B0HT98FBSN",
+  goodreads: "https://www.goodreads.com/author/show/74080868.Dennis_Beichert",
+  openLibrary: "https://openlibrary.org/authors/OL16875679A",
+} as const;
+
+export const buchProfile = {
+  chaos: {
+    openLibrary: "https://openlibrary.org/books/OL63465332M",
+    googleBooks: "https://books.google.de/books?id=elExEgAAQBAJ",
+  },
+  valley: {
+    openLibrary: "https://openlibrary.org/books/OL63465462M",
+  },
 } as const;
