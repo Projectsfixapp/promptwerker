@@ -576,6 +576,12 @@ export default function DennisBeichertPage() {
                     </Link>
                   </div>
                 </div>
+                <p className="font-card-body text-sm text-[color:var(--sp-muted)]">
+                  Du rezensierst Bücher in einem Blog, einer Redaktion oder einem Podcast?{" "}
+                  <Link href="/buch/rezensionsexemplare" className="text-[color:var(--sp-text)] underline underline-offset-4">
+                    Rezensionsexemplare anfragen
+                  </Link>
+                </p>
               </Auftritt>
             </div>
           </div>

@@ -89,6 +89,10 @@ export default function BuchKollegePage() {
           <LegalLink href={zweitesBuch.amazonUrl}>Amazon</LegalLink> und{" "}
           <LegalLink href={zweitesBuch.thaliaUrl}>Thalia</LegalLink> sowie in jeder Buchhandlung über die ISBN.
         </p>
+        <p>
+          Du rezensierst Bücher? Hier kannst du ein{" "}
+          <LegalLink href="/buch/rezensionsexemplare">kostenloses Rezensionsexemplar anfragen</LegalLink>.
+        </p>
       </LegalSection>
 
       <LegalSection titel="Fragen zum Buch">
