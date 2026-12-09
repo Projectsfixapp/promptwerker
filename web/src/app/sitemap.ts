@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/demo/3d-scroll`, changeFrequency: "monthly", priority: 0.7 },
     // Ziel des QR-Codes im Buch „Der neue Kollege aus dem Valley“ — gedruckte Adresse, nie umbenennen.
     { url: `${baseUrl}/buch/der-neue-kollege`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/buch/rezensionsexemplare`, changeFrequency: "monthly", priority: 0.5 },
     // Rechtstexte gehören in die Sitemap: sie sind indexierbar und werden
     // von Interessenten aktiv gesucht ("AVV", "Auftragsverarbeitung").
     { url: `${baseUrl}/impressum`, changeFrequency: "yearly", priority: 0.2 },

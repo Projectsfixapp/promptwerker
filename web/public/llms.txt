@@ -27,6 +27,7 @@ Einzelunternehmen von Dennis Beichert (better than e-commerce D. Beichert), Sitz
 
 - [Über uns](https://promptwerker.de/ueber-uns): Wer promptwerker ist und wie an echten Fällen aus dem Kundenbetrieb gearbeitet wird.
 - [Dennis Beichert als Speaker](https://promptwerker.de/dennis-beichert): Keynotes des Gründers zu KI-Agenten, KI im Mittelstand, E-Commerce mit KI und Datenhoheit; Unternehmer und KI-Praktiker ohne Informatikstudium, mit Praxisbeispielen und ehrlichem Projektstatus. Buchungsanfrage direkt auf der Seite.
+- [Rezensionsexemplare](https://promptwerker.de/buch/rezensionsexemplare): Kostenlose Rezensionsexemplare der Sachbücher „Dein Chaos hat jetzt KI.“ (BoD) und „Der neue Kollege aus dem Valley“ (epubli) für Blogs, Redaktionen und Podcasts, über den Verlag oder direkt beim Autor.
 
 ## Rechtliches und Transparenz
 
