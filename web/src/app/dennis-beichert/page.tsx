@@ -61,6 +61,7 @@ const strukturierteDaten = {
       name: anbieter.person,
       url,
       image: `${baseUrl}${buehnenBild}`,
+      description: "Dennis Beichert – KI-Experte für Unternehmenstransformation, souveräne KI-Infrastruktur und agentische KI Mitarbeiter, Unternehmer, Speaker und Sachbuchautor.",
       jobTitle: "KI-Experte für Unternehmenstransformation, souveräne KI-Infrastruktur und agentische KI Mitarbeiter, Unternehmer, Speaker und Sachbuchautor.",
       worksFor: { "@id": `${baseUrl}/#organisation` },
       sameAs: ["https://www.linkedin.com/in/dennis-beichert", autorProfile.amazon, autorProfile.goodreads, autorProfile.openLibrary],
@@ -68,7 +69,7 @@ const strukturierteDaten = {
     },
     {
       "@type": "Book",
-      "@id": `${url}#buch`,
+      "@id": `${baseUrl}/buch#chaos`, // gleiche ID wie auf /buch
       name: buch.titel,
       alternativeHeadline: buch.untertitel,
       isbn: buch.isbn.replace(/-/g, ""),
@@ -81,7 +82,7 @@ const strukturierteDaten = {
     },
     {
       "@type": "Book",
-      "@id": `${url}#buch-valley`,
+      "@id": `${baseUrl}/buch#valley`, // gleiche ID wie auf /buch
       name: zweitesBuch.titel,
       alternativeHeadline: zweitesBuch.untertitel,
       isbn: zweitesBuch.isbn.replace(/-/g, ""),

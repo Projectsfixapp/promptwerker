@@ -102,7 +102,8 @@ const strukturierteDaten = {
       url: baseUrl,
       description:
         "KI-Systeme für den Mittelstand: Voice-Agenten, Workflow-Automatisierung, Lead- und Sales-Autopilot, CRM-Anbindung sowie Beratung zu DSGVO und EU AI Act.",
-      founder: { "@type": "Person", name: anbieter.person, sameAs: ["https://www.linkedin.com/in/dennis-beichert"] },
+      // Gleiche Person-ID wie auf /dennis-beichert (Entity Home), damit Google keine zweite Person anlegt.
+      founder: { "@type": "Person", "@id": `${baseUrl}/dennis-beichert#person`, name: anbieter.person },
       sameAs: ["https://www.linkedin.com/company/promptwerker"],
       vatID: anbieter.ustId,
       email: anbieter.email,
