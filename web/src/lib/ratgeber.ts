@@ -53,7 +53,7 @@ export const ratgeber: RatgeberArtikel[] = [
       "Ein agentischer KI-Mitarbeiter erledigt eine Aufgabe im Betrieb selbstständig, vom Auftrag bis zum Ergebnis. Was ihn vom Chatbot unterscheidet und welche Aufgaben passen.",
     eyebrow: "KI im Unternehmen",
     stand: "2026-12-12",
-    freigegeben: false,
+    freigegeben: true,
     kurzantwort: [
       "Ein agentischer KI-Mitarbeiter ist ein KI-System, das eine klar umrissene Aufgabe in deinem Betrieb selbstständig erledigt. Er nimmt einen Auftrag an, holt sich Informationen aus angebundenen Systemen, führt Schritte aus, etwa einen Termin eintragen, ein Ticket anlegen oder eine Antwort entwerfen, und meldet das Ergebnis.",
       "Ein klassischer Chatbot beantwortet Fragen im Gespräch. Ein KI-Mitarbeiter handelt in deinen Systemen. Die Grenze ist allerdings fließend: Viele Chatbots können heute auch Werkzeuge aufrufen und haben damit schon Agentenfunktionen.",
@@ -165,7 +165,7 @@ export const ratgeber: RatgeberArtikel[] = [
       "Was den Preis eines KI-Vortrags bestimmt, welches Format zu deinem Anlass passt und woran du einen guten KI-Speaker für Mitarbeiterversammlung oder Firmenevent erkennst.",
     eyebrow: "Keynotes",
     stand: "2026-12-12",
-    freigegeben: false,
+    freigegeben: true,
     kurzantwort: [
       "Einen Einheitspreis für KI-Vorträge gibt es nicht. Das Honorar hängt vor allem von Format und Dauer, vom Aufwand für den Zuschnitt auf dein Publikum, von Ort und Anreise und davon ab, ob der Vortrag aufgezeichnet und weiterverwendet werden soll.",
       "Seriös ist ein festes Angebot nach einem kurzen Briefing, ohne spätere Nachforderungen. Genauso arbeite ich: erst Gespräch über Publikum und Ziel, dann ein Festpreis.",
@@ -257,7 +257,7 @@ export const ratgeber: RatgeberArtikel[] = [
       "Cloud-KI, KI in einem deutschen Rechenzentrum oder auf eigenen Servern: Unterschiede bei Datenhoheit, Aufwand und Kosten sowie Fragen, mit denen du die passende Betriebsform findest.",
     eyebrow: "Souveräne KI-Infrastruktur",
     stand: "2026-12-12",
-    freigegeben: false,
+    freigegeben: true,
     kurzantwort: [
       "Bei Cloud-KI läuft das Sprachmodell beim Anbieter, du nutzt es über das Internet. Das startet schnell und braucht keine eigene Hardware, aber deine Daten verlassen das Haus und du bist vom Anbieter abhängig.",
       "Bei On-Premises-KI läuft das Modell auf Servern, die du kontrollierst, im eigenen Haus oder in einem Rechenzentrum deiner Wahl. Du behältst die Datenhoheit, brauchst aber Hardware, Betrieb und Know-how. Zwischen beiden Polen gibt es Mischformen, etwa KI aus einem deutschen Rechenzentrum.",
