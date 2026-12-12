@@ -96,7 +96,7 @@ export default async function RatgeberArtikelSeite(props: { params: Promise<{ sl
 
   return (
     <main id="inhalt" className="relative">
-      <script type="application/ld+json">{JSON.stringify(strukturierteDaten)}</script>
+      <script type="application/ld+json">{JSON.stringify(strukturierteDaten).replace(/</g, "\\u003c")}</script>
 
       <article className="mx-auto max-w-3xl px-6 pb-8 pt-36 sm:pt-44">
         <nav aria-label="Brotkrümelnavigation" className="text-xs font-semibold uppercase tracking-wider text-muted">
@@ -115,8 +115,8 @@ export default async function RatgeberArtikelSeite(props: { params: Promise<{ sl
         <section aria-labelledby="kurzantwort" className="glass-panel mt-8 rounded-2xl p-6 sm:p-8">
           <h2 id="kurzantwort" className="text-xs font-semibold uppercase tracking-wider text-accent">Kurz beantwortet</h2>
           <div className="mt-4 flex flex-col gap-4">
-            {artikel.kurzantwort.map((absatz) => (
-              <p key={absatz} className="text-lg leading-relaxed text-body">{absatz}</p>
+            {artikel.kurzantwort.map((absatz, i) => (
+              <p key={i} className="text-lg leading-relaxed text-body">{absatz}</p>
             ))}
           </div>
         </section>
@@ -124,13 +124,13 @@ export default async function RatgeberArtikelSeite(props: { params: Promise<{ sl
         {artikel.abschnitte.map((abschnitt) => (
           <section key={abschnitt.id} aria-labelledby={abschnitt.id} className="mt-14">
             <h2 id={abschnitt.id} className="text-2xl sm:text-3xl">{abschnitt.titel}</h2>
-            {abschnitt.absaetze?.map((absatz) => (
-              <p key={absatz} className="mt-5 font-card-body text-base leading-relaxed text-body">{absatz}</p>
+            {abschnitt.absaetze?.map((absatz, absatzIndex) => (
+              <p key={`${absatzIndex}-${absatz}`} className="mt-5 font-card-body text-base leading-relaxed text-body">{absatz}</p>
             ))}
             {abschnitt.liste && (
               <ul className="mt-5 flex flex-col gap-3">
-                {abschnitt.liste.map((punkt) => (
-                  <li key={punkt} className="flex gap-3 font-card-body text-base leading-relaxed text-body">
+                {abschnitt.liste.map((punkt, punktIndex) => (
+                  <li key={`${punktIndex}-${punkt}`} className="flex gap-3 font-card-body text-base leading-relaxed text-body">
                     <span aria-hidden="true" className="text-accent">→</span>
                     <span>{punkt}</span>
                   </li>
@@ -148,8 +148,8 @@ export default async function RatgeberArtikelSeite(props: { params: Promise<{ sl
                     </tr>
                   </thead>
                   <tbody>
-                    {abschnitt.tabelle.zeilen.map((zeile) => (
-                      <tr key={zeile[0]}>
+                    {abschnitt.tabelle.zeilen.map((zeile, zeileIndex) => (
+                      <tr key={`${zeileIndex}-${zeile[0]}`}>
                         {zeile.map((zelle, i) =>
                           i === 0 ? (
                             <th key={i} scope="row" className="border-b border-white/5 p-3 align-top font-semibold text-ink">{zelle}</th>
@@ -180,8 +180,8 @@ export default async function RatgeberArtikelSeite(props: { params: Promise<{ sl
 
         {artikel.offenlegung && (
           <aside aria-label="Offenlegung" className="mt-14 rounded-2xl border border-white/10 p-5 font-card-body text-sm leading-relaxed text-muted">
-            {artikel.offenlegung.map((satz) => (
-              <p key={satz}>{satz}</p>
+            {artikel.offenlegung.map((satz, satzIndex) => (
+              <p key={`${satzIndex}-${satz}`}>{satz}</p>
             ))}
           </aside>
         )}

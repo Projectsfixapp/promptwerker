@@ -37,7 +37,6 @@ export type RatgeberArtikel = {
   kurzantwort: string[];
   abschnitte: RatgeberAbschnitt[];
   offenlegung?: string[];
-  quellen?: RatgeberLink[];
   cta: { titel: string; text: string; label: string; href: string };
   weiter: RatgeberLink[];
 };

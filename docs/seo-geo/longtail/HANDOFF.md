@@ -29,3 +29,10 @@ promptwerker: CREATE 3 (agentischer KI-Mitarbeiter, KI-Vortrag Kosten, On-Prem v
 4. Anwalt-Agent: On-Prem-Artikel (Offenlegung Partimus), Valentinstag (Humor/UWG unkritisch?), Bio.
 5. OCR-Review über cc45446 (Dennis: ja). Codex-Reviewer aktiv.
 6. Kein Push/Deploy/Publish ohne Dennis' explizites Ja. Prod-Server :3127 (Task bliul74jj) läuft lokal – beenden, wenn nicht mehr gebraucht.
+
+## Nachtrag 12.12. 18:30 (nach compact)
+- Docs fertig beide Marken: baseline, question-research.csv (40/40, Generator make_csv.py), page-map.csv, qa-report, release-plan, monitoring. geilstekerze-Docs in geilstekerze-analysis/docs/seo-geo/longtail/ (NICHT committet, fremder Zweig).
+- Entscheidungen final: gk CREATE 3 / UPDATE 12 / MERGE 5 / HOLD 5 / REJECT 15 (G20 Logo -> UPDATE: Kollektionstext sagt Logo im Editor zu). PW CREATE 3 / UPDATE 7 / MERGE 14 / HOLD 12 / REJECT 4.
+- gk Update-Pakete U1-U6 in content/update-pakete.md. U1 = 32 Artikel 4,90 statt 4,99 Versand (3 Quellen bestaetigt) -> Dennis-Ja noetig.
+- Anwalt: Offenlegung Partimus vor euprompt-Link -> umgesetzt (82587b1). Offen: Registername partimus GmbH, LIMpact-Pruefdatum, Belege 80 h/vegan/Manufaktur fuer Valentinstag.
+- OCR: delegate-Regeln + Reviewer-Subagent (ocr unter AppData/Roaming/npm/ocr).
