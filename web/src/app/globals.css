@@ -77,8 +77,11 @@ h3 {
   letter-spacing: 0.01em;
 }
 
+/* Weichzeichner 24 px statt 40 px (blur-xl statt blur-2xl): der Browser
+   muss ihn in jedem Bild neu rechnen, weil Netz und Lichtbänder darunter
+   animiert sind. Gemessen war er einer der drei Hauptkosten beim Scrollen. */
 .glass-panel {
-  @apply backdrop-blur-2xl backdrop-saturate-150;
+  @apply backdrop-blur-xl backdrop-saturate-150;
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.26),
@@ -97,7 +100,7 @@ h3 {
    .glass-panel-light, damit der dunkle NeuralBackground dahinter (fixed,
    z-0) sichtbar durchschimmert. */
 .glass-panel-liquid {
-  @apply backdrop-blur-2xl backdrop-saturate-150;
+  @apply backdrop-blur-xl backdrop-saturate-150;
   background: linear-gradient(
     160deg,
     rgba(255, 255, 255, 0.62),
@@ -155,7 +158,7 @@ h3 {
    große, weichgezeichnete Karte in jedem Bild neu zu malen — Deckkraft
    erledigt die Grafikkarte ohne Neuzeichnen. */
 .glass-lime {
-  @apply backdrop-blur-2xl backdrop-saturate-150;
+  @apply backdrop-blur-xl backdrop-saturate-150;
   position: relative;
   background: linear-gradient(
     160deg,
@@ -191,7 +194,7 @@ h3 {
    deutlich weniger durchsichtig als .glass-panel, damit die Icons klar
    lesbar bleiben statt im Hintergrund zu verschwimmen. */
 .logo-badge-frost {
-  @apply backdrop-blur-2xl backdrop-saturate-150;
+  @apply backdrop-blur-xl backdrop-saturate-150;
   background: linear-gradient(
     160deg,
     rgba(255, 255, 255, 0.62),
@@ -206,7 +209,7 @@ h3 {
 }
 
 .glass-panel-light {
-  @apply backdrop-blur-2xl backdrop-saturate-150;
+  @apply backdrop-blur-xl backdrop-saturate-150;
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.95),

@@ -517,11 +517,14 @@ export default function MagicRingScene() {
        In einem Rutsch (Upload + Zeichnen) waren es immer noch ~100 ms,
        deshalb je Leerlaufphase nur ein Teilschritt. */
     let vorwaermId = 0;
+    let vorgewaermt = false;
     const imLeerlauf: (cb: () => void) => number =
       typeof window.requestIdleCallback === "function"
         ? (cb) => window.requestIdleCallback(cb, { timeout: 2000 })
         : (cb) => window.setTimeout(cb, 300);
     function vorwaermen() {
+      if (vorgewaermt) return;
+      vorgewaermt = true;
       void renderer
         .compileAsync(szene, kamera)
         .catch(() => undefined)
@@ -546,6 +549,26 @@ export default function MagicRingScene() {
         });
     }
 
+    /* Shader-Kompilierung ist beim ersten Besuch teuer (gemessen live bis
+       250 ms, die Grafikkarte steht so lange). Passiert das mitten im
+       Scrollen, ruckelt es. Deshalb vorwärmen, sobald der Besucher oben
+       still steht: frühestens nach dem Hero-Aufbau (2,5 s), dann nach
+       0,8 s ohne Scrollen. */
+    let ruheTimer = 0;
+    const startZeit = performance.now();
+    function ruhePruefen() {
+      window.clearTimeout(ruheTimer);
+      const warten = Math.max(800, 2500 - (performance.now() - startZeit));
+      ruheTimer = window.setTimeout(() => {
+        window.removeEventListener("scroll", ruhePruefen);
+        vorwaermen();
+      }, warten);
+    }
+    if (!wenigerBewegung) {
+      window.addEventListener("scroll", ruhePruefen, { passive: true });
+      ruhePruefen();
+    }
+
     /* Die Bildsequenz erst laden, wenn die Sektion näher als zwei
        Bildschirmhöhen ist — sonst konkurriert sie beim Seitenstart mit
        allem, was der Besucher zuerst sieht. */
@@ -554,7 +577,7 @@ export default function MagicRingScene() {
       ([eintrag]) => {
         if (!eintrag.isIntersecting) return;
         ladeBeobachter.disconnect();
-        vorwaermen();
+        vorwaermen(); // falls die Ruhephase oben nicht eingetreten ist
         const { pfad } = waehleSequenz();
         ladeSequenz(pfad, setLadeAnteil, abbruch.signal)
           .then((blobs) => {
@@ -587,6 +610,8 @@ export default function MagicRingScene() {
       abbruch.abort();
       sichtBeobachter.disconnect();
       ladeBeobachter.disconnect();
+      window.clearTimeout(ruheTimer);
+      window.removeEventListener("scroll", ruhePruefen);
       if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(vorwaermId);
       else window.clearTimeout(vorwaermId);
       if (verdecktGemeldet) hintergrundMelden(false);

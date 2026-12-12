@@ -43,7 +43,8 @@ export default function Lichtbaender() {
     }
 
     function groesse() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      // Pixeldichte 1 reicht für weiche Lichtbänder und spart Füllrate.
+      const dpr = 1;
       const r = canvas!.getBoundingClientRect();
       breite = r.width;
       hoehe = r.height;
@@ -81,8 +82,15 @@ export default function Lichtbaender() {
       ctx!.globalCompositeOperation = "source-over";
     }
 
+    /* 30 statt 60 Bilder pro Sekunde: die Bänder wandern sehr langsam, der
+       Unterschied ist nicht zu sehen — die Grafikkarte hat aber jedes zweite
+       Bild frei für Scrollen und Weichzeichner. */
+    let letztesBild = 0;
     function schleife(jetzt: number) {
-      zeichnen(jetzt);
+      if (jetzt - letztesBild >= 32) {
+        letztesBild = jetzt;
+        zeichnen(jetzt);
+      }
       if (sichtbar && !verdeckt && !ruhig) frame = requestAnimationFrame(schleife);
     }
 

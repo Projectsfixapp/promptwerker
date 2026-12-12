@@ -96,7 +96,9 @@ const NeuralBackground = forwardRef<NeuralBackgroundHandle>(function NeuralBackg
       antialias: false,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5));
+    // Pixeldichte 1: weiche Leuchtpunkte, Unterschied zu 1,5 kaum sichtbar,
+    // aber ~44 % weniger Pixel pro Bild für die Grafikkarte.
+    renderer.setPixelRatio(1);
     renderer.setClearColor(BG_COLOR, 1);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
