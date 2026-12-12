@@ -482,6 +482,14 @@ export default function DennisBeichertPage() {
                 baue ich in Limburg an der Lahn ein Netzwerk für KI in Unternehmen auf: Austausch, Praxis und Kontakte
                 rund um Künstliche Intelligenz. Der Verein ist in Gründung.
               </p>
+              {/* Mitgliedschaften laut Dennis (12.12.2026): Partimus ist Mitglied, Dennis ist dort Ansprechpartner für Partimus. */}
+              <p className="font-card-body text-base leading-relaxed text-[color:var(--sp-muted)]">
+                Partimus ist Mitglied im{" "}
+                <a href="https://ki-verband.de/" className="text-[color:var(--sp-text)] underline decoration-[color:var(--sp-blue)] underline-offset-4">KI Bundesverband</a>{" "}
+                und bei{" "}
+                <a href="https://www.ai-frankfurt.de/" className="text-[color:var(--sp-text)] underline decoration-[color:var(--sp-blue)] underline-offset-4">AI Frankfurt Rhein-Main</a>.
+                In beiden Netzwerken bin ich der Ansprechpartner für Partimus.
+              </p>
             </Auftritt>
           </div>
         </section>
