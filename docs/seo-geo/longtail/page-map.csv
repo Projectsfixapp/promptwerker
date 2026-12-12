@@ -1,0 +1,13 @@
+brand,target_url,primary_question_id,merged_question_ids,decision,status
+promptwerker,/ratgeber/agentischer-ki-mitarbeiter,P01,P11 P12 P20 P34,CREATE,"DRAFTED: noindex, Zweig seo-longtail-20261212"
+promptwerker,/ratgeber/ki-vortrag-unternehmen,P02,P16,CREATE,"DRAFTED: noindex, Zweig seo-longtail-20261212"
+promptwerker,/ratgeber/on-premises-oder-cloud-ki,P03,P14 P18 P19,CREATE,"DRAFTED: noindex, Zweig seo-longtail-20261212"
+promptwerker,/dennis-beichert,P04,P22,UPDATE,"BUILT: Zweig seo-longtail-20261212, nicht deployed"
+promptwerker,/leistungen/workshop-roadmap,P05,,UPDATE,BACKLOG Gruppe 1
+promptwerker,/leistungen/implementierung-loesungen,P06,,UPDATE,BACKLOG Gruppe 1
+promptwerker,/leistungen/rag-systeme,P07,P13,UPDATE,BACKLOG Gruppe 1
+promptwerker,/leistungen/strategie-roadmap,P08,P17,UPDATE,BACKLOG Gruppe 2
+promptwerker,/leistungen/workflow-automatisierung,P09,,UPDATE,BACKLOG Gruppe 1
+promptwerker,/leistungen/crm-anbindung,P10,,UPDATE,BACKLOG Gruppe 2
+promptwerker,/leistungen/schulungen-fachvortraege,P15,P21,MERGE,BACKLOG
+promptwerker,/leistungen/use-cases,P35,,MERGE,BACKLOG

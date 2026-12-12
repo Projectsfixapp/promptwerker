@@ -325,13 +325,14 @@ export const ratgeber: RatgeberArtikel[] = [
       },
       {
         id: "souveraene-plattform",
-        titel: "Beispiel: KI-Plattform auf eigenen Servern",
+        titel: "Beispiel aus meinem Umfeld: euprompt (Partimus)",
         absaetze: [
-          "Ein Beispiel für die Mischform ist euprompt, eine KI-Plattform für Unternehmen von Partimus aus Limburg an der Lahn. Sie läuft laut Anbieter auf eigenen Servern des Kunden oder im Rechenzentrum in Limburg.",
+          "Hinweis vorab: Ich arbeite bei Partimus. euprompt ist ein Produkt meines Arbeitgebers.",
+          "Ein Beispiel für die Mischform ist euprompt, eine KI-Plattform für Unternehmen von Partimus aus Limburg an der Lahn. Sie läuft laut Anbieter auf eigenen Servern des Kunden oder im Rechenzentrum in Limburg. Ähnliche Modelle bieten auch andere Anbieter an. Die Fragen oben helfen beim Vergleich.",
         ],
         links: [
-          { label: "euprompt: KI für Unternehmen auf eigenen Servern", href: "https://euprompt.de/" },
-          { label: "Partimus: IT-Dienstleister mit eigenem Rechenzentrum", href: "https://partimus.com/" },
+          { label: "euprompt (Produkt von Partimus)", href: "https://euprompt.de/" },
+          { label: "Partimus (mein Arbeitgeber)", href: "https://partimus.com/" },
         ],
       },
     ],
