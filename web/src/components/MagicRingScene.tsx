@@ -2,11 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { toolLogos } from "@/lib/toolLogos";
 import { makeBadgeTexture, makeGlowTexture, makeSmokeTexture } from "@/lib/sceneTextures";
-import { FRAME_ANZAHL, ladeSequenz, waehleSequenz } from "@/lib/frameSequence";
+import { FRAME_ANZAHL, FrameFenster, ladeSequenz, waehleSequenz } from "@/lib/frameSequence";
 import LogoCarousel3D from "./LogoCarousel3D";
 
 /* Zauberring-Szene.
@@ -97,7 +95,10 @@ export default function MagicRingScene() {
     }
 
     renderer.setClearColor(0x060b18, 1);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, schmal ? 1.5 : 2));
+    /* Höchstens 1,5-fache Pixeldichte: bei Faktor 2 plus Kantenglättung
+       rechnet die Grafikkarte auf einem Vollbild-Canvas fast doppelt so viele
+       Pixel — sichtbar ist der Unterschied bei dieser weichen Lichtszene kaum. */
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -326,10 +327,11 @@ export default function MagicRingScene() {
     /* Basis-Sichtfeld aus groesseAnpassen — szeneAktualisieren legt darauf
        einen leichten scrollabhängigen Tele-Zuschlag. */
     let basisFov = 42;
-    let frames: ImageBitmap[] = [];
-    let letzterFrameIndex = -1;
-    let laeuft = true;
+    let fenster: FrameFenster | null = null;
+    let letztesBild: ImageBitmap | null = null;
+    let laeuft = false; // Renderschleife nur, solange die Sektion im Bild ist
     let animationsId = 0;
+    let verdecktGemeldet = false;
 
     function groesseAnpassen() {
       const breite = canvas.clientWidth || window.innerWidth;
@@ -431,20 +433,43 @@ export default function MagicRingScene() {
         titelRef.current.style.opacity = String(1 - rampe(p, 0.08, 0.34));
       }
 
-      if (frames.length === FRAME_ANZAHL) {
+      if (fenster) {
         const lauf = THREE.MathUtils.clamp((p - 0.18) / (0.92 - 0.18), 0, 1);
         const index = Math.min(FRAME_ANZAHL - 1, Math.round(lauf * (FRAME_ANZAHL - 1)));
-        if (index !== letzterFrameIndex) {
-          letzterFrameIndex = index;
-          personTextur.image = frames[index];
+        // Jeden Frame fragen: ist das Wunschbild inzwischen dekodiert, wird
+        // es nachgereicht; bis dahin steht das nächstliegende.
+        const bild = fenster.holen(index);
+        if (bild && bild !== letztesBild) {
+          letztesBild = bild;
+          personTextur.image = bild;
           personTextur.needsUpdate = true;
         }
       }
     }
 
+    /** Scrollfortschritt direkt aus der Lage der Sektion — ersetzt
+        GSAP ScrollTrigger, dessen Scroll-Handler beim Eintritt in die
+        Sektion einen Aussetzer von ~150 ms erzeugt hat. */
+    function fortschrittMessen() {
+      const r = sektion.getBoundingClientRect();
+      const strecke = r.height - window.innerHeight;
+      zustand.ziel = strecke > 0 ? THREE.MathUtils.clamp(-r.top / strecke, 0, 1) : 0;
+      /* Solange die klebende Bühne den ganzen Bildschirm füllt, sind die
+         seitenweiten Hintergründe (Netz, Lichtbänder) unsichtbar — sie
+         pausieren dann, statt umsonst jedes Bild mitzurechnen. */
+      const verdeckt = r.top <= 0 && r.bottom >= window.innerHeight;
+      if (verdeckt !== verdecktGemeldet) hintergrundMelden(verdeckt);
+    }
+
+    function hintergrundMelden(verdeckt: boolean) {
+      verdecktGemeldet = verdeckt;
+      window.dispatchEvent(new CustomEvent("pw-hintergrund", { detail: { verdeckt } }));
+    }
+
     function schleife() {
       if (!laeuft) return;
       animationsId = requestAnimationFrame(schleife);
+      fortschrittMessen();
 
       /* Nachziehen statt hartes Setzen: entkoppelt die Darstellung vom
          stotternden Scroll-Event und ergibt die weiche Kamerafahrt.
@@ -459,50 +484,116 @@ export default function MagicRingScene() {
     groesseAnpassen();
     window.addEventListener("resize", groesseAnpassen);
 
-    gsap.registerPlugin(ScrollTrigger);
-    const ausloeser = ScrollTrigger.create({
-      trigger: sektion,
-      start: "top top",
-      end: "bottom bottom",
-      onUpdate: (self) => {
-        zustand.ziel = self.progress;
-      },
-    });
-
     // Bei reduzierter Bewegung: Endzustand einmal zeichnen, keine Schleife
     if (wenigerBewegung) {
       zustand.weich = 1;
       zustand.ziel = 1;
-    } else {
-      schleife();
+      szeneAktualisieren(1, 0);
+      renderer.render(szene, kamera);
     }
 
-    const abbruch = new AbortController();
-    const { pfad } = waehleSequenz();
+    /* Rendern nur, solange die Sektion sichtbar ist. Vorher lief die
+       Vollbild-WebGL-Schleife ab dem Seitenaufruf ununterbrochen mit, auch
+       wenn der Besucher noch ganz oben im Hero stand. */
+    const sichtBeobachter = new IntersectionObserver(([eintrag]) => {
+      if (wenigerBewegung) return;
+      if (eintrag.isIntersecting && !laeuft) {
+        laeuft = true;
+        fortschrittMessen();
+        zustand.weich = zustand.ziel; // kein Nachziehen aus einem alten Stand
+        schleife();
+      } else if (!eintrag.isIntersecting && laeuft) {
+        laeuft = false;
+        cancelAnimationFrame(animationsId);
+        if (verdecktGemeldet) hintergrundMelden(false);
+      }
+    });
+    sichtBeobachter.observe(sektion);
 
-    ladeSequenz(pfad, setLadeAnteil, abbruch.signal)
-      .then((geladen) => {
-        frames = geladen;
-        setBereit(true);
-        if (wenigerBewegung) {
-          szeneAktualisieren(1, 0);
-          renderer.render(szene, kamera);
-        }
-      })
-      .catch((err: unknown) => {
-        if ((err as Error)?.name === "AbortError") return;
-        console.error("[MagicRingScene] Sequenz nicht ladbar:", err);
-        setFehler("sequenz");
-      });
+    /* Vorwärmen: Shader kompilieren (parallel, ohne den Hauptthread zu
+       blockieren) und einmal in einer Leerlaufphase zeichnen, damit die
+       Texturen schon auf der Grafikkarte liegen. Ohne das kostete der erste
+       Frame beim Eintritt in die Sektion ~150 ms — ein spürbarer Hänger.
+       In einem Rutsch (Upload + Zeichnen) waren es immer noch ~100 ms,
+       deshalb je Leerlaufphase nur ein Teilschritt. */
+    let vorwaermId = 0;
+    const imLeerlauf: (cb: () => void) => number =
+      typeof window.requestIdleCallback === "function"
+        ? (cb) => window.requestIdleCallback(cb, { timeout: 2000 })
+        : (cb) => window.setTimeout(cb, 300);
+    function vorwaermen() {
+      void renderer
+        .compileAsync(szene, kamera)
+        .catch(() => undefined)
+        .then(() => {
+          // Texturen einzeln hochladen, je eine pro Leerlaufphase …
+          const texturen = entsorgbar.filter(
+            (t): t is THREE.Texture => t instanceof THREE.Texture && Boolean(t.image)
+          );
+          const schritt = () => {
+            if (laeuft) return; // läuft schon, nichts mehr vorzuwärmen
+            const textur = texturen.shift();
+            if (textur) {
+              renderer.initTexture(textur);
+              vorwaermId = imLeerlauf(schritt);
+              return;
+            }
+            // … danach einmal zeichnen.
+            szeneAktualisieren(zustand.weich, performance.now() / 1000);
+            renderer.render(szene, kamera);
+          };
+          vorwaermId = imLeerlauf(schritt);
+        });
+    }
+
+    /* Die Bildsequenz erst laden, wenn die Sektion näher als zwei
+       Bildschirmhöhen ist — sonst konkurriert sie beim Seitenstart mit
+       allem, was der Besucher zuerst sieht. */
+    const abbruch = new AbortController();
+    const ladeBeobachter = new IntersectionObserver(
+      ([eintrag]) => {
+        if (!eintrag.isIntersecting) return;
+        ladeBeobachter.disconnect();
+        vorwaermen();
+        const { pfad } = waehleSequenz();
+        ladeSequenz(pfad, setLadeAnteil, abbruch.signal)
+          .then((blobs) => {
+            fenster = new FrameFenster(blobs);
+            setBereit(true);
+            if (wenigerBewegung) {
+              // Endbild einmal dekodieren und zeichnen
+              void createImageBitmap(blobs[FRAME_ANZAHL - 1]).then((bild) => {
+                letztesBild = bild;
+                personTextur.image = bild;
+                personTextur.needsUpdate = true;
+                szeneAktualisieren(1, 0);
+                renderer.render(szene, kamera);
+              });
+            }
+          })
+          .catch((err: unknown) => {
+            if ((err as Error)?.name === "AbortError") return;
+            console.error("[MagicRingScene] Sequenz nicht ladbar:", err);
+            setFehler("sequenz");
+          });
+      },
+      { rootMargin: "200% 0px 200% 0px" }
+    );
+    ladeBeobachter.observe(sektion);
 
     return () => {
       laeuft = false;
       cancelAnimationFrame(animationsId);
       abbruch.abort();
-      ausloeser.kill();
+      sichtBeobachter.disconnect();
+      ladeBeobachter.disconnect();
+      if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(vorwaermId);
+      else window.clearTimeout(vorwaermId);
+      if (verdecktGemeldet) hintergrundMelden(false);
       window.removeEventListener("resize", groesseAnpassen);
       for (const teil of entsorgbar) teil.dispose();
-      for (const bitmap of frames) bitmap.close();
+      fenster?.schliessen();
+      if (wenigerBewegung) letztesBild?.close();
       renderer.dispose();
     };
   }, []);

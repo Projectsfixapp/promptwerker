@@ -317,26 +317,43 @@ const NeuralBackground = forwardRef<NeuralBackgroundHandle>(function NeuralBackg
       renderFrame();
     }
 
-    function handleVisibility() {
-      if (document.hidden) {
-        cancelAnimationFrame(frameId);
-      } else {
+    /* Pausieren, wenn der Tab im Hintergrund liegt ODER die Zauberring-
+       Bühne den Bildschirm ganz verdeckt (Ereignis "pw-hintergrund" aus
+       MagicRingScene) — dann ist das Netz ohnehin unsichtbar. */
+    let verdeckt = false;
+    let laeuftSchleife = false;
+    function steuern() {
+      const soll = !document.hidden && !verdeckt;
+      if (soll && !laeuftSchleife) {
+        laeuftSchleife = true;
         timer.reset();
         loop();
+      } else if (!soll && laeuftSchleife) {
+        laeuftSchleife = false;
+        cancelAnimationFrame(frameId);
       }
+    }
+    function handleVisibility() {
+      steuern();
+    }
+    function handleHintergrund(e: Event) {
+      verdeckt = Boolean((e as CustomEvent<{ verdeckt: boolean }>).detail?.verdeckt);
+      steuern();
     }
 
     if (reducedMotion) {
       renderFrame();
     } else {
-      loop();
+      steuern();
       document.addEventListener("visibilitychange", handleVisibility);
+      window.addEventListener("pw-hintergrund", handleHintergrund);
     }
 
     return () => {
       cancelAnimationFrame(frameId);
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("pw-hintergrund", handleHintergrund);
       unsubscribeScroll();
       getCtaOriginImplRef.current = () => null;
       timer.dispose();

@@ -143,23 +143,20 @@ h3 {
 @keyframes lime-glas-puls {
   0%,
   100% {
-    box-shadow:
-      0 0 40px rgba(184, 255, 53, 0.4),
-      0 0 120px rgba(184, 255, 53, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6),
-      inset 0 0 70px rgba(184, 255, 53, 0.16);
+    opacity: 0;
   }
   50% {
-    box-shadow:
-      0 0 60px rgba(184, 255, 53, 0.6),
-      0 0 160px rgba(184, 255, 53, 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.7),
-      inset 0 0 90px rgba(184, 255, 53, 0.24);
+    opacity: 1;
   }
 }
 
+/* Der Puls animiert nur noch die Deckkraft einer Zusatzebene (::before)
+   statt box-shadow selbst: box-shadow-Animation zwingt den Browser, die
+   große, weichgezeichnete Karte in jedem Bild neu zu malen — Deckkraft
+   erledigt die Grafikkarte ohne Neuzeichnen. */
 .glass-lime {
   @apply backdrop-blur-2xl backdrop-saturate-150;
+  position: relative;
   background: linear-gradient(
     160deg,
     rgba(184, 255, 53, 0.34),
@@ -172,6 +169,21 @@ h3 {
     0 0 120px rgba(184, 255, 53, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
     inset 0 0 70px rgba(184, 255, 53, 0.16);
+}
+
+.glass-lime::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    0 0 60px rgba(184, 255, 53, 0.3),
+    0 0 160px rgba(184, 255, 53, 0.14),
+    inset 0 0 90px rgba(184, 255, 53, 0.1);
+  opacity: 0;
+  will-change: opacity;
   animation: lime-glas-puls 4s ease-in-out infinite;
 }
 
@@ -504,4 +516,36 @@ h3 {
 }
 .sp-feld::-webkit-calendar-picker-indicator {
   filter: invert(1);
+}
+
+/* Startseiten-Hero: baut sich beim Laden Wort für Wort auf. Reines CSS,
+   damit die Animation schon mit dem ersten Bild startet und nicht auf das
+   Laden des JavaScripts wartet. Verzögerung je Element über --d. */
+@keyframes hero-auftritt {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.hero-auftritt {
+  animation: hero-auftritt 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+/* transform greift nur an Blockelementen — Wörter deshalb inline-block. */
+.hero-wort {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-auftritt {
+    animation: none !important;
+  }
 }

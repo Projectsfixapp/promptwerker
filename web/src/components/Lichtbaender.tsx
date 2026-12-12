@@ -25,7 +25,22 @@ export default function Lichtbaender() {
     let hoehe = 0;
     let frame = 0;
     let sichtbar = false;
+    let verdeckt = false;
     const start = performance.now();
+    /* Verläufe einmal je Fenstergröße bauen statt 56-mal pro Bild: sie
+       hängen nur von Breite und Deckkraft ab, und es gibt genau sechs
+       verschiedene Deckkräfte (dicke Bänder + fünf Stufen der dünnen). */
+    let verlaufDick: CanvasGradient | null = null;
+    let verlaeufeDuenn: CanvasGradient[] = [];
+
+    function verlauf(alpha: number) {
+      const grad = ctx!.createLinearGradient(0, 0, breite, 0);
+      grad.addColorStop(0, `rgba(${LIME},0)`);
+      grad.addColorStop(0.35, `rgba(${LIME},${alpha})`);
+      grad.addColorStop(0.7, `rgba(${TUERKIS},${alpha * 0.7})`);
+      grad.addColorStop(1, `rgba(${TUERKIS},0)`);
+      return grad;
+    }
 
     function groesse() {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -35,15 +50,12 @@ export default function Lichtbaender() {
       canvas!.width = Math.round(breite * dpr);
       canvas!.height = Math.round(hoehe * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      verlaufDick = verlauf(0.045);
+      verlaeufeDuenn = [0, 1, 2, 3, 4].map((k) => verlauf(0.14 + k * 0.07));
     }
 
-    function band(t: number, i: number, dicke: number, alpha: number) {
+    function band(t: number, i: number, dicke: number, grad: CanvasGradient) {
       const anteil = i / anzahl;
-      const grad = ctx!.createLinearGradient(0, 0, breite, 0);
-      grad.addColorStop(0, `rgba(${LIME},0)`);
-      grad.addColorStop(0.35, `rgba(${LIME},${alpha})`);
-      grad.addColorStop(0.7, `rgba(${TUERKIS},${alpha * 0.7})`);
-      grad.addColorStop(1, `rgba(${TUERKIS},0)`);
       ctx!.strokeStyle = grad;
       ctx!.lineWidth = dicke;
       ctx!.beginPath();
@@ -64,27 +76,33 @@ export default function Lichtbaender() {
       const t = (jetzt - start) / 1000;
       ctx!.clearRect(0, 0, breite, hoehe);
       ctx!.globalCompositeOperation = "lighter";
-      for (let i = 0; i < anzahl; i++) band(t, i, 9, 0.045);
-      for (let i = 0; i < anzahl; i++) band(t, i, 1.4, 0.14 + (i % 5) * 0.07);
+      for (let i = 0; i < anzahl; i++) band(t, i, 9, verlaufDick!);
+      for (let i = 0; i < anzahl; i++) band(t, i, 1.4, verlaeufeDuenn[i % 5]);
       ctx!.globalCompositeOperation = "source-over";
     }
 
     function schleife(jetzt: number) {
       zeichnen(jetzt);
-      if (sichtbar && !ruhig) frame = requestAnimationFrame(schleife);
+      if (sichtbar && !verdeckt && !ruhig) frame = requestAnimationFrame(schleife);
     }
 
     groesse();
     zeichnen(start + 4000);
 
-    // Fester Vollbild-Layer: pausiert nur, wenn der Tab im Hintergrund liegt.
+    // Fester Vollbild-Layer: pausiert, wenn der Tab im Hintergrund liegt.
+    // Außerdem Pause, solange die Zauberring-Bühne alles verdeckt.
     function sichtbarkeit() {
       sichtbar = document.visibilityState === "visible";
       cancelAnimationFrame(frame);
-      if (sichtbar && !ruhig) frame = requestAnimationFrame(schleife);
+      if (sichtbar && !verdeckt && !ruhig) frame = requestAnimationFrame(schleife);
+    }
+    function hintergrund(e: Event) {
+      verdeckt = Boolean((e as CustomEvent<{ verdeckt: boolean }>).detail?.verdeckt);
+      sichtbarkeit();
     }
     sichtbarkeit();
     document.addEventListener("visibilitychange", sichtbarkeit);
+    window.addEventListener("pw-hintergrund", hintergrund);
 
     const groessenBeobachter = new ResizeObserver(() => {
       groesse();
@@ -95,6 +113,7 @@ export default function Lichtbaender() {
     return () => {
       cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", sichtbarkeit);
+      window.removeEventListener("pw-hintergrund", hintergrund);
       groessenBeobachter.disconnect();
     };
   }, []);
