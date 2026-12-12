@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { topics } from "@/lib/topics";
 import { bottomCards } from "@/lib/bottomCards";
 import { baseUrl } from "@/lib/legal";
+import { freigegebeneArtikel } from "@/lib/ratgeber";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -39,5 +40,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...leistungenRoutes];
+  // Ratgeber: nur freigegebene Artikel (Entwürfe sind noindex).
+  const freigegeben = freigegebeneArtikel();
+  const ratgeberRoutes: MetadataRoute.Sitemap =
+    freigegeben.length === 0
+      ? []
+      : [
+          { url: `${baseUrl}/ratgeber`, changeFrequency: "weekly" as const, priority: 0.6 },
+          ...freigegeben.map((a) => ({
+            url: `${baseUrl}/ratgeber/${a.slug}`,
+            lastModified: a.stand,
+            changeFrequency: "monthly" as const,
+            priority: 0.7,
+          })),
+        ];
+
+  return [...staticRoutes, ...leistungenRoutes, ...ratgeberRoutes];
 }

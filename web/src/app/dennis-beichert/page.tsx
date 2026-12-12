@@ -63,7 +63,10 @@ const strukturierteDaten = {
       image: `${baseUrl}${buehnenBild}`,
       description: "Dennis Beichert – KI-Experte für Unternehmenstransformation, souveräne KI-Infrastruktur und agentische KI Mitarbeiter, Unternehmer, Speaker und Sachbuchautor.",
       jobTitle: "KI-Experte für Unternehmenstransformation, souveräne KI-Infrastruktur und agentische KI Mitarbeiter, Unternehmer, Speaker und Sachbuchautor.",
-      worksFor: { "@id": `${baseUrl}/#organisation` },
+      worksFor: [
+        { "@id": `${baseUrl}/#organisation` },
+        { "@type": "Organization", name: "partimus GmbH", url: "https://partimus.com/" },
+      ],
       sameAs: ["https://www.linkedin.com/in/dennis-beichert", autorProfile.amazon, autorProfile.goodreads, autorProfile.openLibrary],
       knowsAbout: ["KI-Agenten", "Prozessautomatisierung", "E-Commerce", "Retrieval Augmented Generation", "Wissensgraphen", "KI-Telefonassistenz", "Datenschutz bei KI"],
     },
@@ -463,6 +466,21 @@ export default function DennisBeichertPage() {
                 die eines Anwenders, der Entscheidungen trifft und mit den Folgen lebt. Mit{" "}
                 <Link href="/" className="text-[color:var(--sp-text)] underline decoration-[color:var(--sp-blue)] underline-offset-4">promptwerker</Link>{" "}
                 setze ich das für Unternehmen um.
+              </p>
+              {/* Arbeitgeber und Netzwerk: Partimus-Satz wörtlich nach freigegebener Bio v2 (29.11.2026),
+                  euprompt laut euprompt.de „von partimus“, LIMpact laut limpact-hub.de „KI-Verein in Gründung“. */}
+              <p className="font-card-body text-base leading-relaxed text-[color:var(--sp-muted)]">
+                Bei{" "}
+                <a href="https://partimus.com/" className="text-[color:var(--sp-text)] underline decoration-[color:var(--sp-blue)] underline-offset-4">Partimus</a>{" "}
+                berate ich Unternehmen zu KI- und IT-Infrastruktur und lokaler KI. Partimus bietet mit{" "}
+                <a href="https://euprompt.de/" className="text-[color:var(--sp-text)] underline decoration-[color:var(--sp-blue)] underline-offset-4">euprompt</a>{" "}
+                eine KI-Plattform für Unternehmen an, die auf eigenen Servern oder im Rechenzentrum in Limburg läuft.
+              </p>
+              <p className="font-card-body text-base leading-relaxed text-[color:var(--sp-muted)]">
+                Mit{" "}
+                <a href="https://limpact-hub.de/" className="text-[color:var(--sp-text)] underline decoration-[color:var(--sp-blue)] underline-offset-4">LIMpact</a>{" "}
+                baue ich in Limburg an der Lahn ein Netzwerk für KI in Unternehmen auf: Austausch, Praxis und Kontakte
+                rund um Künstliche Intelligenz. Der Verein ist in Gründung.
               </p>
             </Auftritt>
           </div>
