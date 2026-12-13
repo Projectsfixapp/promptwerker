@@ -545,6 +545,16 @@ h3 {
 /* transform greift nur an Blockelementen — Wörter deshalb inline-block. */
 .hero-wort {
   display: inline-block;
+  /* „KI-MITARBEITER,“ nie am Bindestrich umbrechen. */
+  white-space: nowrap;
+}
+
+/* Handy: Schrift so weit verkleinern, dass das längste Wort
+   (gemessen 10,6em breit) in die Breite passt. */
+@media (max-width: 639px) {
+  .hero-titel {
+    font-size: min(2.25rem, calc((100vw - 3.5rem) / 11));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

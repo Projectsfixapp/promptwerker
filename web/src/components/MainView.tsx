@@ -48,7 +48,7 @@ export default function MainView({
           >
             KI Lösungen für den Mittelstand
           </span>
-          <h1 className="mt-5 text-4xl sm:text-5xl">
+          <h1 className="hero-titel mt-5 text-4xl sm:text-5xl">
             {HERO_ZEILEN.map((zeile, z) => (
               <Fragment key={z}>
                 {z > 0 && <br />}
