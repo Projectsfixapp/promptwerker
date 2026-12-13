@@ -16,7 +16,7 @@ export default function Logo() {
         <img
           src="/logo-promptwerker.png"
           alt="promptwerker"
-          className="h-auto w-[300px] sm:w-[440px]"
+          className="h-auto w-[min(300px,calc(100vw_-_120px))] sm:w-[440px]"
         />
       </Link>
     </motion.div>

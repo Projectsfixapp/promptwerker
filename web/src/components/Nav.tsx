@@ -123,7 +123,7 @@ export default function Nav() {
         <div
           onClick={schliesseBeiLinkKlick}
           onMouseLeave={() => setUeber(null)}
-          className="glass-panel hidden items-center gap-0.5 rounded-full px-2 py-1.5 sm:flex"
+          className="glass-panel hidden items-center gap-0.5 rounded-full px-2 py-1.5 lg:flex"
           style={{ background: "rgba(10, 18, 38, 0.72)" }}
         >
           <div className="relative flex items-center gap-0.5 overflow-hidden rounded-full">
@@ -243,7 +243,7 @@ export default function Nav() {
       </MotionConfig>
 
       {/* Mobil */}
-      <div className="sm:hidden" onClick={schliesseBeiLinkKlick}>
+      <div className="lg:hidden" onClick={schliesseBeiLinkKlick}>
         <button
           type="button"
           onClick={() => setMobileOpen((offen) => !offen)}
